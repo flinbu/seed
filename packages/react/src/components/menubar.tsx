@@ -12,7 +12,7 @@ export const Menubar = React.forwardRef<HTMLDivElement, React.ComponentPropsWith
 export const MenubarMenu: React.FC<React.ComponentProps<typeof M.Menu>> = M.Menu;
 export const MenubarTrigger = React.forwardRef<HTMLButtonElement, React.ComponentPropsWithoutRef<typeof M.Trigger>>(function MenubarTrigger({ className, ...rest }, ref) {
   return <M.Trigger ref={ref} className={cn("inline-flex h-control-sm cursor-pointer items-center rounded-md border-0 bg-transparent px-sm font-primary text-primary label-label-2-medium outline-none",
-    "hover:bg-tertiary data-[state=open]:bg-tertiary data-[highlighted]:bg-tertiary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-primary", className)} {...rest} />;
+    "hover:bg-tertiary data-[state=open]:bg-tertiary data-[highlighted]:bg-tertiary focus-visible:outline-(length:--focus-width) focus-visible:-outline-offset-2 focus-visible:outline-accent-primary", className)} {...rest} />;
 });
 export const MenubarGroup = M.Group;
 export const MenubarRadioGroup = M.RadioGroup;

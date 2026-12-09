@@ -26,7 +26,7 @@ export const Item = React.forwardRef<HTMLDivElement, ItemProps>(function Item({ 
   return (
     <div ref={ref} role={inGroup ? "listitem" : undefined} className={cn("group relative flex min-w-0 items-center rounded-lg font-primary", size === "sm" ? "gap-sm px-sm py-xs" : "gap-base p-base",
       variant === "outline" && "border border-secondary bg-primary", variant === "muted" && "bg-secondary",
-      href && "hover:bg-secondary-hover has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-accent-primary", selected && "bg-selected", className)} {...rest}>
+      href && "hover:bg-secondary-hover has-[a:focus-visible]:outline-(length:--focus-width) has-[a:focus-visible]:outline-offset-(--focus-offset) has-[a:focus-visible]:outline-accent-primary", selected && "bg-selected", className)} {...rest}>
       {media ? (isIcon
         ? <span className={cn("inline-flex shrink-0 items-center justify-center rounded-md border border-secondary bg-secondary text-icon-secondary", size === "sm" ? "size-control-sm" : "size-control-md")}>{renderIcon(media as IconProp, size === "sm" ? "sm" : "md")}</span>
         : <span className="inline-flex shrink-0">{media as React.ReactNode}</span>) : null}

@@ -4,7 +4,8 @@ import { cn } from "../lib/cn.js";
 import { floatingPanel, menuIcon, menuItem, menuLabel, menuSeparator } from "../lib/floating.js";
 import { renderIcon, type IconProp } from "../lib/icon.js";
 import { CheckGlyph, ChevronDownGlyph, ChevronUpGlyph } from "../lib/glyphs.js";
-import { fieldFrame } from "./input.js";
+import { fieldFrame, type InputRecipe } from "./input.js";
+import { recipeAttr } from "../lib/recipe.js";
 import { useField } from "./field.js";
 
 const SIZE = { sm: "h-control-sm px-xs body-body-3-regular", md: "h-control-md px-sm body-body-3-regular", lg: "h-control-lg px-base body-body-2-regular" } as const;
@@ -20,14 +21,16 @@ export interface SelectTriggerProps extends React.ComponentPropsWithoutRef<typeo
   leftIcon?: IconProp;
   /** Shown when nothing is selected. */
   placeholder?: React.ReactNode;
+  /** This trigger's recipe, over the theme root's (data-seed-recipes): outlined (Seed's own), filled or underlined. */
+  recipe?: InputRecipe;
 }
 
 /** The field-shaped button that opens the list. Inside Field it gets the label, hint and error wiring. */
-export const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(function SelectTrigger({ size = "md", invalid, leftIcon, placeholder, className, children, id, disabled, ...rest }, ref) {
+export const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(function SelectTrigger({ size = "md", invalid, leftIcon, placeholder, recipe, className, children, id, disabled, ...rest }, ref) {
   const f = useField();
   const bad = invalid ?? f?.invalid, off = disabled ?? f?.disabled;
   return (
-    <S.Trigger ref={ref} id={id ?? f?.id} disabled={off} aria-invalid={bad || undefined} aria-describedby={f?.describedBy}
+    <S.Trigger ref={ref} {...recipeAttr(recipe)} id={id ?? f?.id} disabled={off} aria-invalid={bad || undefined} aria-describedby={f?.describedBy}
       className={cn("group flex w-full cursor-pointer items-center gap-xs text-left font-primary outline-none", fieldFrame, SIZE[size],
         "focus-visible:border-accent-primary focus-visible:shadow-button-focus-primary data-[state=open]:border-accent-primary data-[state=open]:shadow-button-focus-primary",
         bad && "border-error-primary hover:border-error-primary focus-visible:border-error-primary focus-visible:shadow-button-focus-destructive",

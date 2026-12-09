@@ -21,7 +21,7 @@ export const ScrollArea = React.forwardRef<HTMLDivElement, ScrollAreaProps>(func
   return (
     <S.Root ref={ref} type="hover" className={cn("relative overflow-hidden", className)} {...rest}>
       <S.Viewport tabIndex={0} role={label ? "region" : undefined} aria-label={label}
-        className={cn("size-full rounded-[inherit] outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-primary [&>div]:block!", viewportClassName)}>{children}</S.Viewport>
+        className={cn("size-full rounded-[inherit] outline-none focus-visible:outline-(length:--focus-width) focus-visible:-outline-offset-2 focus-visible:outline-accent-primary [&>div]:block!", viewportClassName)}>{children}</S.Viewport>
       {orientation !== "horizontal" ? bar("vertical") : null}
       {orientation !== "vertical" ? bar("horizontal") : null}
       <S.Corner />

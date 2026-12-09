@@ -81,6 +81,6 @@ export interface VisuallyHiddenProps extends React.HTMLAttributes<HTMLElement> {
 /** Text for screen readers only. If sighted people would benefit too, show it instead. */
 export const VisuallyHidden = React.forwardRef<HTMLElement, VisuallyHiddenProps>(function VisuallyHidden({ focusable, as: As = "span", className, ...rest }, ref) {
   return <As ref={ref} className={cn(focusable
-    ? "sr-only focus:not-sr-only focus:fixed focus:top-xs focus:left-xs focus:z-[100] focus:rounded-control focus:border focus:border-accent-primary focus:bg-elevated focus:px-sm focus:py-xs focus:text-primary focus:shadow-elevation-lg focus:outline-2 focus:outline-offset-2 focus:outline-accent-primary label-label-2-medium"
+    ? "sr-only focus:not-sr-only focus:fixed focus:top-xs focus:left-xs focus:z-[100] focus:rounded-control focus:border focus:border-accent-primary focus:bg-elevated focus:px-sm focus:py-xs focus:text-primary focus:shadow-elevation-lg focus:outline-(length:--focus-width) focus:outline-offset-(--focus-offset) focus:outline-accent-primary label-label-2-medium"
     : "sr-only", className)} {...rest} />;
 });

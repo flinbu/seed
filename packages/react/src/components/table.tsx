@@ -127,7 +127,7 @@ export const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
         stack && "max-md:h-auto max-md:border-0 max-md:px-0 max-md:text-left max-md:[&:not(:has(button,input,select,a))]:sr-only", className)} {...rest}>
       {sortable ? (
         <button type="button" onClick={onSort} className={cn("-mx-xxs inline-flex cursor-pointer items-center gap-xxs rounded-sm border-0 bg-transparent px-xxs py-xxxs font-primary text-inherit [font:inherit]",
-          "hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-primary", sort && "text-primary")}>
+          "hover:text-primary focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-1 focus-visible:outline-accent-primary", sort && "text-primary")}>
           {children}
           <Arrow size={12} className={sort ? "text-icon-secondary" : "text-icon-tertiary"} />
         </button>

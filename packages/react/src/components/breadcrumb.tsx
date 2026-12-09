@@ -17,7 +17,7 @@ export interface BreadcrumbProps extends React.HTMLAttributes<HTMLElement> {
   linkAs?: React.ElementType;
 }
 
-const linkCls = "rounded-sm text-secondary no-underline transition-colors duration-(--duration-fast) hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary";
+const linkCls = "rounded-sm text-secondary no-underline transition-colors duration-(--duration-fast) hover:text-primary focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-(--focus-offset) focus-visible:outline-accent-primary";
 
 /** Where the page sits: the path back up, with the current page last. */
 export const Breadcrumb = React.forwardRef<HTMLElement, BreadcrumbProps>(function Breadcrumb({ items, maxItems = 4, linkAs: L = "a", className, "aria-label": label = "Breadcrumb", ...rest }, ref) {

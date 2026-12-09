@@ -19,7 +19,7 @@ const OVERLAP = { xs: "-ml-xxs", sm: "-ml-xs", md: "-ml-xs", lg: "-ml-sm" } as c
 export const AvatarGroup = React.forwardRef<HTMLDivElement, AvatarGroupProps>(function AvatarGroup({ people, max = 4, size = "sm", label, className, ...rest }, ref) {
   const shown = people.length > max ? people.slice(0, max - 1) : people;
   const extra = people.slice(shown.length);
-  const item = cn("relative inline-flex rounded-full outline-none hover:z-20 focus-visible:z-20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary [&_[role=img]]:shadow-[0_0_0_2px_var(--bg-primary)]");
+  const item = cn("relative inline-flex rounded-full outline-none hover:z-20 focus-visible:z-20 focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-(--focus-offset) focus-visible:outline-accent-primary [&_[role=img]]:shadow-[0_0_0_2px_var(--bg-primary)]");
   return (
     <div ref={ref} role="group" aria-label={label ?? `${people.length} people`} className={cn("inline-flex items-center", className)} {...rest}>
       {shown.map((p, i) => (

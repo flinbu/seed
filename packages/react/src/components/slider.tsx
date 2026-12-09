@@ -45,7 +45,7 @@ export const Slider = React.forwardRef<HTMLSpanElement, SliderProps>(function Sl
           <S.Thumb key={i} id={i === 0 ? f?.id : undefined} aria-label={labels[i]} aria-labelledby={labels[i] ? undefined : f?.labelId} aria-valuetext={formatValue ? fmt(v) : undefined}
             aria-describedby={f?.describedBy} aria-invalid={invalid ?? f?.invalid ?? undefined}
             className={cn("block size-(--size-lg) cursor-grab rounded-full border-2 border-accent-primary bg-white shadow-elevation-sm transition-[box-shadow,transform] duration-(--duration-fast)",
-              "hover:shadow-button-focus-primary active:cursor-grabbing focus-visible:shadow-button-focus-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary",
+              "hover:shadow-button-focus-primary active:cursor-grabbing focus-visible:shadow-button-focus-primary focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-(--focus-offset) focus-visible:outline-accent-primary",
               "data-[disabled]:cursor-not-allowed data-[disabled]:border-disabled data-[disabled]:shadow-none", invalid && "border-error-primary")} />
         ))}
       </S.Root>

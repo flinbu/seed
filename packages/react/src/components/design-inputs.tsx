@@ -106,7 +106,7 @@ export function ColorPicker({ value, defaultValue = "#2563eb", onValueChange, sw
             return (
               <span key={i} role="listitem">
                 <button type="button" aria-label={name} title={name} aria-pressed={on} onClick={() => p && setHex(toHex(p))} style={{ background: col }}
-                  className={cn("block size-(--size-xl) cursor-pointer rounded-sm border-0 p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary",
+                  className={cn("block size-(--size-xl) cursor-pointer rounded-sm border-0 p-0 focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-(--focus-offset) focus-visible:outline-accent-primary",
                     on ? "shadow-[0_0_0_2px_var(--bg-elevated),0_0_0_4px_var(--border-accent-primary)]" : "shadow-[inset_0_0_0_1px_var(--border-secondary)]")} />
               </span>
             );

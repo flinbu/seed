@@ -6,7 +6,7 @@ import { renderIcon, type IconProp } from "../lib/icon.js";
 
 type Size = "sm" | "md" | "lg";
 const toggleVariants = cva(
-  "inline-flex items-center justify-center gap-xs shrink-0 whitespace-nowrap rounded-control cursor-pointer select-none font-primary text-icon-secondary bg-transparent transition-colors duration-(--duration-fast) hover:not-disabled:bg-secondary-hover hover:not-disabled:text-icon-primary data-[state=on]:bg-selected data-[state=on]:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary disabled:cursor-not-allowed disabled:text-disabled",
+  "inline-flex items-center justify-center gap-xs shrink-0 whitespace-nowrap rounded-control cursor-pointer select-none font-primary text-icon-secondary bg-transparent transition-colors duration-(--duration-fast) hover:not-disabled:bg-secondary-hover hover:not-disabled:text-icon-primary data-[state=on]:bg-selected data-[state=on]:text-primary focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-(--focus-offset) focus-visible:outline-accent-primary disabled:cursor-not-allowed disabled:text-disabled",
   {
     variants: {
       size: { sm: "h-control-sm px-sm label-label-3-medium", md: "h-control-md px-base label-label-2-medium", lg: "h-control-lg px-lg label-label-1-medium" },

@@ -43,11 +43,11 @@ export const Tag = React.forwardRef<HTMLSpanElement, TagProps>(function Tag({ va
       size === "sm" ? "h-(--size-2xl)" : "h-control-sm", TONE[variant], selected && "border-primary bg-selected", disabled && "bg-disabled-alt text-disabled", className)} {...rest}>
       {onClick ? (
         <button type="button" disabled={disabled} aria-pressed={selected !== undefined ? !!selected : undefined} onClick={onClick}
-          className={cn("inline-flex h-full min-w-0 cursor-pointer items-center gap-xxs rounded-control border-0 bg-transparent text-inherit [font:inherit] hover:not-disabled:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-primary disabled:cursor-not-allowed", pad)}>{inner}</button>
+          className={cn("inline-flex h-full min-w-0 cursor-pointer items-center gap-xxs rounded-control border-0 bg-transparent text-inherit [font:inherit] hover:not-disabled:bg-primary-hover focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-1 focus-visible:outline-accent-primary disabled:cursor-not-allowed", pad)}>{inner}</button>
       ) : <span className={cn("inline-flex min-w-0 items-center gap-xxs", pad)}>{inner}</span>}
       {onRemove && !disabled ? (
         <button type="button" aria-label={removeLabel ?? `Remove ${typeof children === "string" ? children : "tag"}`} onClick={(e) => { e.stopPropagation(); onRemove(e); }}
-          className={cn("-ml-xxs mr-xxxs inline-flex shrink-0 cursor-pointer items-center justify-center rounded-sm border-0 bg-transparent p-0 text-icon-tertiary hover:bg-tertiary hover:text-icon-primary focus-visible:outline-2 focus-visible:outline-accent-primary",
+          className={cn("-ml-xxs mr-xxxs inline-flex shrink-0 cursor-pointer items-center justify-center rounded-sm border-0 bg-transparent p-0 text-icon-tertiary hover:bg-tertiary hover:text-icon-primary focus-visible:outline-(length:--focus-width) focus-visible:outline-accent-primary",
             size === "sm" ? "size-(--size-lg)" : "size-(--size-xl)")}><XGlyph size={12} /></button>
       ) : null}
     </span>

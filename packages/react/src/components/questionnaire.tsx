@@ -97,7 +97,7 @@ export const Questionnaire = React.forwardRef<HTMLFormElement, QuestionnaireProp
             const cid = `${id}-c${k}`;
             return (
               <label key={c.value} htmlFor={cid}
-                className={cn("flex min-h-(--size-4xl) cursor-pointer items-center gap-sm rounded-md border px-sm py-xs transition-colors duration-(--duration-fast) has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent-primary motion-reduce:transition-none",
+                className={cn("flex min-h-(--size-4xl) cursor-pointer items-center gap-sm rounded-md border px-sm py-xs transition-colors duration-(--duration-fast) has-focus-visible:outline-(length:--focus-width) has-focus-visible:outline-offset-(--focus-offset) has-focus-visible:outline-accent-primary motion-reduce:transition-none",
                   on ? "border-accent-primary bg-selected" : cn("bg-primary hover:border-primary hover:bg-primary-hover", error ? "border-error-primary" : "border-secondary"))}>
                 <input id={cid} type={q.multiple ? "checkbox" : "radio"} name={`${id}-${q.name}`} checked={on} onChange={() => pick(c.value)} className="sr-only" />
                 {shortcuts ? <Kbd aria-hidden="true">{k + 1}</Kbd> : null}

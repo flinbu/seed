@@ -96,7 +96,7 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(functi
         <span className="absolute top-xs right-xs z-1 rounded-md bg-inset opacity-0 transition-opacity duration-(--duration-fast) group-hover/code:opacity-100 group-focus-within/code:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none">{copyBtn}</span>
       ) : null}
       <pre tabIndex={0} aria-label={title != null ? undefined : `${language} code`} style={maxHeight != null ? { maxHeight, overflow: "auto" } : undefined}
-        className={cn("m-0 overflow-x-auto text-primary outline-0 [tab-size:2] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-primary",
+        className={cn("m-0 overflow-x-auto text-primary outline-0 [tab-size:2] focus-visible:outline-(length:--focus-width) focus-visible:-outline-offset-2 focus-visible:outline-accent-primary",
           size === "sm" ? "py-xs seed-code-sm" : "py-sm mono-value-regular")}>
         <code className={cn("block font-[inherit]", wrap ? "min-w-0 whitespace-pre-wrap [overflow-wrap:anywhere]" : "min-w-max")}>
           {shown.map((l, i) => {

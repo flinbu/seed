@@ -48,7 +48,7 @@ export const Stepper = React.forwardRef<HTMLOListElement, StepperProps>(function
         const box = "inline-flex min-w-0 shrink-0 items-start gap-xs text-left";
         const inner = clickable ? (
           <button type="button" onClick={() => onStepClick!(i)}
-            className={cn(box, "group cursor-pointer rounded-control border-0 bg-transparent p-0 font-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary [&:hover_.truncate]:text-primary [&:hover_.truncate]:underline [&:hover_.truncate]:underline-offset-3")}>{dot}{text}</button>
+            className={cn(box, "group cursor-pointer rounded-control border-0 bg-transparent p-0 font-primary focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-(--focus-offset) focus-visible:outline-accent-primary [&:hover_.truncate]:text-primary [&:hover_.truncate]:underline [&:hover_.truncate]:underline-offset-3")}>{dot}{text}</button>
         ) : <span className={box}>{dot}{text}</span>;
         const line = !last ? (
           <span aria-hidden="true" className={cn(state === "done" ? "bg-accent-solid" : "bg-(--border-secondary)",

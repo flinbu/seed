@@ -37,7 +37,7 @@ export const Bubble = React.forwardRef<HTMLDivElement, BubbleProps>(function Bub
     ghost ? "p-0 font-reading" : size === "sm" ? "px-xs py-xxs" : "px-sm py-xs",
     align === "end" ? "rounded-petal rounded-tr-petal-tip" : "rounded-petal rounded-tl-petal-tip",
     bubbleLook[variant],
-    href && "no-underline hover:brightness-97 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary",
+    href && "no-underline hover:brightness-97 focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-(--focus-offset) focus-visible:outline-accent-primary",
   );
   return (
     <div ref={ref} className={cn("relative inline-flex flex-col font-primary", ghost ? "max-w-full reading-small-light" : cn("max-w-[min(100%,var(--container-lg))] body-body-3-regular", align === "end" ? "self-end" : "self-start"), className)} {...rest}>
@@ -188,7 +188,7 @@ export const MessageScroller = React.forwardRef<HTMLDivElement, MessageScrollerP
       <div ref={vRef} tabIndex={0} role="log" aria-label={label} aria-live="polite" aria-relevant="additions"
         onScroll={check} onWheel={release} onTouchMove={release}
         onKeyDown={(e) => { if (e.key === "ArrowUp" || e.key === "PageUp" || e.key === "Home") follow.current = false; }}
-        className="min-h-0 flex-1 overflow-y-auto overscroll-contain outline-0 [scrollbar-color:var(--border-primary)_transparent] [scrollbar-width:thin] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-primary">
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain outline-0 [scrollbar-color:var(--border-primary)_transparent] [scrollbar-width:thin] focus-visible:outline-(length:--focus-width) focus-visible:-outline-offset-2 focus-visible:outline-accent-primary">
         <div ref={cRef} className="flex flex-col gap-lg p-base">
           {React.Children.map(children, (child, i) => child == null || child === false ? null : (
             <div key={React.isValidElement(child) && child.key != null ? child.key : i} data-scroll-anchor={isAnchor(child) ? "" : undefined} className="motion-safe:animate-seed-rise">
@@ -254,7 +254,7 @@ export const Attachment = React.forwardRef<HTMLDivElement, AttachmentProps>(func
       </span>
       <span className={cn("flex min-w-0 flex-1 flex-col", vertical && "px-xxs pb-xxs")}>
         {href && !busy ? (
-          <a href={href} target={href.startsWith("#") ? undefined : "_blank"} rel="noreferrer" className="truncate text-primary no-underline label-label-2-medium hover:underline hover:underline-offset-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary">{name}</a>
+          <a href={href} target={href.startsWith("#") ? undefined : "_blank"} rel="noreferrer" className="truncate text-primary no-underline label-label-2-medium hover:underline hover:underline-offset-3 focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-(--focus-offset) focus-visible:outline-accent-primary">{name}</a>
         ) : <span className={cn("truncate text-primary label-label-2-medium", busy && "seed-shimmer")}>{name}</span>}
         {desc ? <span role={error ? "alert" : undefined} className={cn("body-body-4-regular", error ? "text-error-primary" : "text-secondary")}>{desc}</span> : null}
       </span>
@@ -313,6 +313,6 @@ export const Marker = React.forwardRef<HTMLElement, MarkerProps>(function Marker
     </>
   );
   const cls = cn("flex items-center gap-xs font-primary", error ? "text-error-primary" : "text-tertiary", variant === "border" && "border-b border-tertiary pb-xs", className);
-  if (href) return <a ref={ref as React.Ref<HTMLAnchorElement>} href={href} className={cn("group/marker rounded-control no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary", cls)} {...rest}>{inner}</a>;
+  if (href) return <a ref={ref as React.Ref<HTMLAnchorElement>} href={href} className={cn("group/marker rounded-control no-underline focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-(--focus-offset) focus-visible:outline-accent-primary", cls)} {...rest}>{inner}</a>;
   return <div ref={ref as React.Ref<HTMLDivElement>} role={running ? "status" : undefined} className={cls} {...rest}>{inner}</div>;
 });
