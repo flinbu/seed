@@ -74,11 +74,12 @@ export interface Theme {
 }
 
 const DARK_TEXT = "#0a0a0a";
+/* radius-container (cards) and radius-overlay (dialogs) are what rounded-xl and rounded-2xl gave each preset. */
 const RADIUS: Record<RadiusPreset, Partial<Record<string, string>>> = {
   default: {},
-  sharp: { "radius-sm": "0px", "radius-md": "2px", "radius-lg": "4px", "radius-xl": "6px", "radius-2xl": "8px", "radius-3xl": "12px", "radius-4xl": "16px", "radius-5xl": "24px", "radius-control": "2px", "radius-petal": "4px", "radius-petal-tip": "2px" },
-  round: { "radius-sm": "4px", "radius-md": "6px", "radius-lg": "12px", "radius-xl": "16px", "radius-2xl": "20px", "radius-3xl": "28px", "radius-4xl": "36px", "radius-5xl": "56px", "radius-control": "8px", "radius-petal": "16px", "radius-petal-tip": "6px" },
-  pill: { "radius-sm": "4px", "radius-md": "6px", "radius-lg": "12px", "radius-xl": "16px", "radius-2xl": "20px", "radius-3xl": "28px", "radius-4xl": "36px", "radius-5xl": "56px", "radius-control": "9999px", "radius-petal": "16px", "radius-petal-tip": "6px" },
+  sharp: { "radius-sm": "0px", "radius-md": "2px", "radius-lg": "4px", "radius-xl": "6px", "radius-2xl": "8px", "radius-3xl": "12px", "radius-4xl": "16px", "radius-5xl": "24px", "radius-control": "2px", "radius-petal": "4px", "radius-petal-tip": "2px" , "radius-container": "6px", "radius-overlay": "8px" },
+  round: { "radius-sm": "4px", "radius-md": "6px", "radius-lg": "12px", "radius-xl": "16px", "radius-2xl": "20px", "radius-3xl": "28px", "radius-4xl": "36px", "radius-5xl": "56px", "radius-control": "8px", "radius-petal": "16px", "radius-petal-tip": "6px" , "radius-container": "16px", "radius-overlay": "20px" },
+  pill: { "radius-sm": "4px", "radius-md": "6px", "radius-lg": "12px", "radius-xl": "16px", "radius-2xl": "20px", "radius-3xl": "28px", "radius-4xl": "36px", "radius-5xl": "56px", "radius-control": "9999px", "radius-petal": "16px", "radius-petal-tip": "6px" , "radius-container": "16px", "radius-overlay": "20px" },
 };
 const DENSITY: Record<Density, Record<string, string>> = {
   compact: { "control-sm": "28px", "control-md": "36px", "control-lg": "44px" },
@@ -87,12 +88,17 @@ const DENSITY: Record<Density, Record<string, string>> = {
 };
 
 const BORDERS: Record<Borders, string> = { hairline: "", regular: "var(--border-weight-regular)", thick: "var(--border-weight-thick)" };
+/* Fields (Input, Textarea, SelectTrigger) show focus with a ring, not an outline. Without Seed's ring they'd only change
+   their border color, so these styles draw the field's ring solid in the accent (error on an invalid field), as wide as
+   the focus outline. border-accent-primary and border-error-primary are checked at 3:1. */
+const FIELD_SOLID = { "field-focus-width": "var(--focus-width)", "field-focus-color": "var(--border-accent-primary)", "field-focus-error-color": "var(--border-error-primary)" };
 const FOCUS: Record<FocusStyle, Record<string, string>> = {
   ring: {},
-  outline: { "focus-offset": "0px", "focus-ring-width": "0px" },
-  offset: { "focus-offset": "4px", "focus-ring-width": "0px" },
-  // A thin outline tight to the control and a wide tint around it: the control's color shifts.
-  color: { "focus-width": "1px", "focus-offset": "0px", "focus-ring-width": "4px" },
+  outline: { "focus-offset": "0px", "focus-ring-width": "0px", ...FIELD_SOLID },
+  offset: { "focus-offset": "4px", "focus-ring-width": "0px", ...FIELD_SOLID },
+  // A thin outline tight to the control and a wide tint around it: the control's color shifts. The tint is too faint to
+  // be the indicator (WCAG 2.4.13 wants 3:1), so fields get a solid accent ring as wide as the outline.
+  color: { "focus-width": "1px", "focus-offset": "0px", "focus-ring-width": "4px", ...FIELD_SOLID },
 };
 const MOTION: Record<Motion, Record<string, string>> = {
   none: { "duration-fast": "0ms", "duration-base": "0ms", "duration-slow": "0ms" },
@@ -276,7 +282,13 @@ export function createTheme(options: ThemeOptions = {}): Theme {
   }
   const surfaceVars = surface ? SURFACE_VARS[surface] : { light: {}, dark: {} };
   const charLines = Object.entries({ ...charVars, ...surfaceVars.light }).map(([k, v]) => `  --${k}: ${v};`);
-  const charDark = Object.entries(surfaceVars.dark).map(([k, v]) => `  --${k}: ${v};`);
+  // A surface shadow that reads a mode token (offset's hard shadow in --text-primary) is declared again for Dark, so a
+  // Dark section inside a Light page resolves it with Dark's colors.
+  const modeDependent = (v: string) => /var\(--(text|bg|border|button|icon)-/.test(v);
+  const charDark = Object.entries({
+    ...Object.fromEntries(Object.entries({ ...charVars, ...surfaceVars.light }).filter(([, v]) => modeDependent(v))),
+    ...surfaceVars.dark,
+  }).map(([k, v]) => `  --${k}: ${v};`);
   // Recipes: Seed's defaults, then what the surface implies, then the ones asked for.
   const recipes = { ...SEED_RECIPES, ...(surface ? SURFACE_RECIPES[surface] : {}) } as Recipes;
   for (const [k, v] of Object.entries(options.recipes || {})) {
@@ -308,7 +320,8 @@ export function createTheme(options: ThemeOptions = {}): Theme {
     ...tokLines("light"),
     ...shadowLines,
   ];
-  const darkBody = [...charDark, ...tokLines("dark")];
+  // Shadows that read mode tokens (focus rings, the lip) go in the Dark block too, for the same reason.
+  const darkBody = [...charDark, ...tokLines("dark"), ...(tokLines("dark").length || charDark.length ? shadowLines : [])];
   let css = `${head}\n${S.light} {\n${lightBody.join("\n")}\n}\n`;
   if (darkBody.length) css += `\n${S.dark} {\n${darkBody.join("\n")}\n}\n\n@media (prefers-color-scheme: dark) {\n  ${S.system.replace(/\n/g, "\n  ")} {\n${darkBody.map((l) => "  " + l).join("\n")}\n  }\n}\n`;
 

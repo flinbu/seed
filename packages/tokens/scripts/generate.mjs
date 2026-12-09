@@ -137,6 +137,15 @@ ${dark.join("\n")}
 ${dark.map((l) => "  " + l).join("\n")}
   }
 }
+
+/* Shadows that read mode or theme tokens (focus rings, the tactile lip, the sunken field). CSS resolves var() where a
+   property is declared, so they're declared again wherever a mode or a theme can change what they read: a Dark section
+   inside a Light page gets Dark rings. */
+:root,
+[data-brand],
+[data-theme] {
+${shadows.filter((p) => /var\(--/.test(p.value)).map((p) => decl(p.name, p.value)).join("\n")}
+}
 `;
 }
 function fontsCss() {
@@ -179,7 +188,7 @@ function tailwindCss() {
   Object.keys(families).forEach((k) => add("font-" + k, `var(--seed-font-${k})`));
   add("font-sans", `var(--seed-font-primary)`); add("font-serif", `var(--seed-font-reading)`);
   // Every border utility (border, border-b, divide-y…) reads the Character's border weight; 1px by default.
-  add("default-border-width", "var(--border-weight)");
+  add("default-border-width", "var(--border-weight, 1px)");
   L.push("  --ease-*: initial;");
   easing.forEach((p) => add("ease-" + p.name.replace(/^easing-/, ""), `var(--${p.name})`));
   // Tailwind theme keys can't point at a CSS variable with the same name (it would point at itself), so radius and font go through --seed-* aliases.
@@ -209,6 +218,10 @@ function tailwindCss() {
      <html data-seed-recipes="button:tactile input:filled tabs:pill">
    and a component's recipe prop (data-recipe) picks one for that instance, the root's choice aside. */
 ${recipeVariants()}
+
+/* Character lengths keep Seed's own values when a stylesheet doesn't declare them (a theme made without
+   tokens.css, a component copied into another app): an unset registered property takes its initial value. */
+${character.filter((p) => /^(border-weight|focus-|lip-height)/.test(p.name) && /^-?[\d.]+px$/.test(p.value)).map((p) => `@property --${p.name} {\n  syntax: "<length>";\n  inherits: true;\n  initial-value: ${p.value};\n}`).join("\n")}
 
 /* Re-resolved wherever a theme can change them, so rounded-* and font-* follow [data-brand] scopes. */
 :root,

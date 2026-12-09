@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createTheme, SEED_RECIPES, SURFACE_RECIPES, tokens } from "../src";
+import { contrast, createTheme, SEED_RECIPES, SURFACE_RECIPES, tokens } from "../src";
 import { read, rule, tailwind } from "./helpers";
 
 describe("Character tokens", () => {
@@ -33,7 +33,7 @@ describe("Character tokens", () => {
 
 describe("tailwind.css and Character", () => {
   it("a bare border reads --border-weight", async () => {
-    expect(rule(await tailwind(["border"]), "border")).toMatch(/border-width: var\(--border-weight\)/);
+    expect(rule(await tailwind(["border"]), "border")).toMatch(/border-width: var\(--border-weight, 1px\)/);
   });
   it("has the token utilities the recipes use", async () => {
     const out = await tailwind(["shadow-lip-primary", "shadow-inset-sunken", "rounded-container", "rounded-overlay", "outline-(length:--focus-width)", "mb-(--lip-height)"]);
@@ -99,5 +99,74 @@ describe("createTheme's Character options", () => {
     expect(() => createTheme({ motion: "fast" as never })).toThrow(/motion/i);
     expect(() => createTheme({ lip: 9 as never })).toThrow(/Lip height/);
     expect(() => createTheme({ recipes: { button: "glass" as never } })).toThrow(/recipe/i);
+  });
+});
+
+describe("radius presets reach cards and dialogs", () => {
+  // The last declaration in the first block wins, as in CSS.
+  const val = (css: string, name: string) => [...css.split("\n}")[0].matchAll(new RegExp(`--${name}: ([^;]+);`, "g"))].pop()?.[1];
+  it("Seed's own: container is rounded-xl, overlay rounded-2xl", () => {
+    const css = read("tokens.css");
+    expect(val(css, "radius-container")).toBe(val(css, "radius-xl"));
+    expect(val(css, "radius-overlay")).toBe(val(css, "radius-2xl"));
+  });
+  it("sharp gives Card 6px and Dialog 8px, as rounded-xl and rounded-2xl did", () => {
+    const css = createTheme({ radius: "sharp" }).css;
+    expect(val(css, "radius-container")).toBe("6px");
+    expect(val(css, "radius-overlay")).toBe("8px");
+  });
+  for (const r of ["sharp", "round", "pill"] as const) it(`${r}: container and overlay follow xl and 2xl`, () => {
+    const css = createTheme({ radius: r }).css;
+    expect(val(css, "radius-container")).toBe(val(css, "radius-xl"));
+    expect(val(css, "radius-overlay")).toBe(val(css, "radius-2xl"));
+  });
+  it("shape still wins over radius", () => {
+    expect(val(createTheme({ radius: "sharp", shape: { containers: "round" } }).css, "radius-container")).not.toBe("6px");
+  });
+});
+
+describe("mode-dependent shadows resolve in nested modes and themes", () => {
+  it("tokens.css declares the shadows that read mode tokens again on [data-brand] and [data-theme]", () => {
+    const block = /:root,\n\[data-brand\],\n\[data-theme\] \{([^}]*)\}/.exec(read("tokens.css"))?.[1] ?? "";
+    for (const n of ["button-focus-primary", "lip-primary", "lip-secondary", "inset-sunken", "field-focus", "field-focus-error"]) expect(block, n).toContain(`--${n}:`);
+    expect(block).not.toContain("--elevation-md:"); // no var(), nothing to re-resolve
+  });
+  it("createTheme repeats mode-dependent values in its Dark block", () => {
+    const offset = createTheme({ surface: "offset" }).css;
+    expect(offset).toMatch(/\[data-theme="dark"\] \{[^}]*--elevation-raised: 2px 2px 0px 0px var\(--text-primary\);/);
+    const named = createTheme({ name: "acme", brand: "#0d9488" }).css;
+    expect(named).toMatch(/\[data-brand="acme"\]\[data-theme="dark"\][^{]*\{[^}]*--lip-primary:/);
+    expect(named).toMatch(/\[data-brand="acme"\]\[data-theme="dark"\][^{]*\{[^}]*--button-focus-primary:/);
+    const focus = createTheme({ focus: "outline" }).css;
+    expect(focus).toMatch(/\[data-theme="dark"\] \{[^}]*--field-focus-color: var\(--border-accent-primary\);/);
+  });
+});
+
+describe("fallbacks and field contrast", () => {
+  it("Character lengths are registered with Seed's values, and border widths fall back to 1px", () => {
+    const tw = read("tailwind.css");
+    for (const [n, v] of [["border-weight", "1px"], ["focus-width", "2px"], ["focus-offset", "2px"], ["focus-ring-width", "2px"], ["lip-height", "4px"]])
+      expect(tw).toContain(`@property --${n} {\n  syntax: "<length>";\n  inherits: true;\n  initial-value: ${v};\n}`);
+    expect(tw).toContain("--default-border-width: var(--border-weight, 1px);");
+  });
+  it("border-field reaches 3:1 on the page and on a filled field in Light and Dark, for every neutral", () => {
+    for (const neutral of ["neutral", "gray", "slate", "zinc", "stone"] as const) {
+      const t = createTheme({ neutral }).tokens;
+      for (const m of ["light", "dark"] as const) for (const bg of ["bg-primary", "bg-tertiary"]) {
+        expect(contrast(t[m]["border-field"], t[m][bg]), `${neutral} ${m} ${bg}`).toBeGreaterThanOrEqual(3);
+      }
+    }
+  });
+  it("the Dark secondary lip shows against the page", () => {
+    const t = createTheme().tokens;
+    expect(contrast(t.dark["button-secondary-lip"], t.dark["bg-primary"])).toBeGreaterThanOrEqual(3);
+  });
+  it("focus styles without Seed's ring give fields a solid accent ring", () => {
+    for (const f of ["outline", "offset", "color"] as const) {
+      const css = createTheme({ focus: f }).css;
+      expect(css, f).toContain("--field-focus-width: var(--focus-width);");
+      expect(css, f).toContain("--field-focus-color: var(--border-accent-primary);");
+    }
+    expect(createTheme({ focus: "ring" }).css).not.toContain("--field-focus");
   });
 });
