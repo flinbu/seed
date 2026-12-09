@@ -76,8 +76,8 @@ export const TagInput = React.forwardRef<HTMLInputElement, TagInputProps>(functi
         <P.Anchor asChild>
           <div onMouseDown={(e) => { if (e.target === e.currentTarget) { e.preventDefault(); inputRef.current?.focus(); } }}
             className={cn("flex cursor-text flex-wrap items-center gap-xxs px-xs py-xxs", fieldFrame, size === "sm" ? "min-h-control-sm" : "min-h-control-md",
-              "focus-within:border-accent-primary focus-within:shadow-button-focus-primary",
-              bad && "border-error-primary hover:border-error-primary focus-within:border-error-primary focus-within:shadow-button-focus-destructive",
+              "focus-within:border-accent-primary focus-within:shadow-field-focus",
+              bad && "border-error-primary hover:border-error-primary focus-within:border-error-primary focus-within:shadow-field-focus-error",
               off && "border-disabled-alt bg-disabled-alt shadow-none hover:border-disabled-alt")}>
             <ul aria-label={label ? `${label}, added` : "Added"} className="contents">
               {tags.map((tag, i) => <li key={tag} className="inline-flex max-w-full"><Tag size="sm" swatch={swatchFor?.(tag)} onRemove={off ? undefined : () => remove(i)}>{tag}</Tag></li>)}

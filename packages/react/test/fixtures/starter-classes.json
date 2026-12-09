@@ -1,0 +1,277 @@
+{
+ "button primary sm": [
+  "relative inline-flex items-center justify-center shrink-0 whitespace-nowrap select-none cursor-pointer no-underline rounded-control border border-transparent font-primary transition-[background-color,color,border-color,box-shadow] duration-(--duration-fast) ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary disabled:cursor-not-allowed aria-disabled:cursor-not-allowed bg-button-primary text-button-primary-text hover:not-disabled:bg-button-primary-hover hover:not-disabled:text-button-primary-text-hover focus-visible:shadow-button-focus-primary disabled:bg-disabled disabled:text-white h-control-sm px-sm gap-xxs label-label-3-medium"
+ ],
+ "button primary md": [
+  "relative inline-flex items-center justify-center gap-xs shrink-0 whitespace-nowrap select-none cursor-pointer no-underline rounded-control border border-transparent font-primary transition-[background-color,color,border-color,box-shadow] duration-(--duration-fast) ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary disabled:cursor-not-allowed aria-disabled:cursor-not-allowed bg-button-primary text-button-primary-text hover:not-disabled:bg-button-primary-hover hover:not-disabled:text-button-primary-text-hover focus-visible:shadow-button-focus-primary disabled:bg-disabled disabled:text-white h-control-md px-base label-label-2-medium"
+ ],
+ "button primary lg": [
+  "relative inline-flex items-center justify-center gap-xs shrink-0 whitespace-nowrap select-none cursor-pointer no-underline rounded-control border border-transparent font-primary transition-[background-color,color,border-color,box-shadow] duration-(--duration-fast) ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary disabled:cursor-not-allowed aria-disabled:cursor-not-allowed bg-button-primary text-button-primary-text hover:not-disabled:bg-button-primary-hover hover:not-disabled:text-button-primary-text-hover focus-visible:shadow-button-focus-primary disabled:bg-disabled disabled:text-white h-control-lg px-lg label-label-1-medium"
+ ],
+ "button secondary sm": [
+  "relative inline-flex items-center justify-center shrink-0 whitespace-nowrap select-none cursor-pointer no-underline rounded-control border font-primary transition-[background-color,color,border-color,box-shadow] duration-(--duration-fast) ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary disabled:cursor-not-allowed aria-disabled:cursor-not-allowed bg-primary text-primary border-primary shadow-elevation-raised hover:not-disabled:bg-primary-hover focus-visible:shadow-button-focus-secondary disabled:bg-disabled-alt disabled:text-disabled disabled:border-disabled-alt disabled:shadow-none h-control-sm px-sm gap-xxs label-label-3-medium"
+ ],
+ "button secondary md": [
+  "relative inline-flex items-center justify-center gap-xs shrink-0 whitespace-nowrap select-none cursor-pointer no-underline rounded-control border font-primary transition-[background-color,color,border-color,box-shadow] duration-(--duration-fast) ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary disabled:cursor-not-allowed aria-disabled:cursor-not-allowed bg-primary text-primary border-primary shadow-elevation-raised hover:not-disabled:bg-primary-hover focus-visible:shadow-button-focus-secondary disabled:bg-disabled-alt disabled:text-disabled disabled:border-disabled-alt disabled:shadow-none h-control-md px-base label-label-2-medium"
+ ],
+ "button secondary lg": [
+  "relative inline-flex items-center justify-center gap-xs shrink-0 whitespace-nowrap select-none cursor-pointer no-underline rounded-control border font-primary transition-[background-color,color,border-color,box-shadow] duration-(--duration-fast) ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary disabled:cursor-not-allowed aria-disabled:cursor-not-allowed bg-primary text-primary border-primary shadow-elevation-raised hover:not-disabled:bg-primary-hover focus-visible:shadow-button-focus-secondary disabled:bg-disabled-alt disabled:text-disabled disabled:border-disabled-alt disabled:shadow-none h-control-lg px-lg label-label-1-medium"
+ ],
+ "button tertiary sm": [
+  "relative inline-flex items-center justify-center shrink-0 whitespace-nowrap select-none cursor-pointer no-underline rounded-control border border-transparent font-primary transition-[background-color,color,border-color,box-shadow] duration-(--duration-fast) ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary disabled:cursor-not-allowed aria-disabled:cursor-not-allowed bg-tertiary text-primary hover:not-disabled:bg-tertiary-hover focus-visible:shadow-button-focus-tertiary disabled:bg-disabled-alt disabled:text-disabled h-control-sm px-sm gap-xxs label-label-3-medium"
+ ],
+ "button tertiary md": [
+  "relative inline-flex items-center justify-center gap-xs shrink-0 whitespace-nowrap select-none cursor-pointer no-underline rounded-control border border-transparent font-primary transition-[background-color,color,border-color,box-shadow] duration-(--duration-fast) ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary disabled:cursor-not-allowed aria-disabled:cursor-not-allowed bg-tertiary text-primary hover:not-disabled:bg-tertiary-hover focus-visible:shadow-button-focus-tertiary disabled:bg-disabled-alt disabled:text-disabled h-control-md px-base label-label-2-medium"
+ ],
+ "button tertiary lg": [
+  "relative inline-flex items-center justify-center gap-xs shrink-0 whitespace-nowrap select-none cursor-pointer no-underline rounded-control border border-transparent font-primary transition-[background-color,color,border-color,box-shadow] duration-(--duration-fast) ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary disabled:cursor-not-allowed aria-disabled:cursor-not-allowed bg-tertiary text-primary hover:not-disabled:bg-tertiary-hover focus-visible:shadow-button-focus-tertiary disabled:bg-disabled-alt disabled:text-disabled h-control-lg px-lg label-label-1-medium"
+ ],
+ "button ghost sm": [
+  "relative inline-flex items-center justify-center shrink-0 whitespace-nowrap select-none cursor-pointer no-underline rounded-control border border-transparent font-primary transition-[background-color,color,border-color,box-shadow] duration-(--duration-fast) ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary disabled:cursor-not-allowed aria-disabled:cursor-not-allowed bg-button-ghost text-secondary hover:not-disabled:bg-button-ghost-hover hover:not-disabled:text-primary focus-visible:shadow-button-focus-ghost disabled:text-disabled h-control-sm px-sm gap-xxs label-label-3-medium"
+ ],
+ "button ghost md": [
+  "relative inline-flex items-center justify-center gap-xs shrink-0 whitespace-nowrap select-none cursor-pointer no-underline rounded-control border border-transparent font-primary transition-[background-color,color,border-color,box-shadow] duration-(--duration-fast) ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary disabled:cursor-not-allowed aria-disabled:cursor-not-allowed bg-button-ghost text-secondary hover:not-disabled:bg-button-ghost-hover hover:not-disabled:text-primary focus-visible:shadow-button-focus-ghost disabled:text-disabled h-control-md px-base label-label-2-medium"
+ ],
+ "button ghost lg": [
+  "relative inline-flex items-center justify-center gap-xs shrink-0 whitespace-nowrap select-none cursor-pointer no-underline rounded-control border border-transparent font-primary transition-[background-color,color,border-color,box-shadow] duration-(--duration-fast) ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary disabled:cursor-not-allowed aria-disabled:cursor-not-allowed bg-button-ghost text-secondary hover:not-disabled:bg-button-ghost-hover hover:not-disabled:text-primary focus-visible:shadow-button-focus-ghost disabled:text-disabled h-control-lg px-lg label-label-1-medium"
+ ],
+ "button destructive sm": [
+  "relative inline-flex items-center justify-center shrink-0 whitespace-nowrap select-none cursor-pointer no-underline rounded-control border border-transparent font-primary transition-[background-color,color,border-color,box-shadow] duration-(--duration-fast) ease-out focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed bg-button-destructive text-button-destructive-text hover:not-disabled:bg-button-destructive-hover hover:not-disabled:text-button-destructive-text-hover focus-visible:shadow-button-focus-destructive focus-visible:outline-error-primary disabled:bg-disabled disabled:text-white h-control-sm px-sm gap-xxs label-label-3-medium"
+ ],
+ "button destructive md": [
+  "relative inline-flex items-center justify-center gap-xs shrink-0 whitespace-nowrap select-none cursor-pointer no-underline rounded-control border border-transparent font-primary transition-[background-color,color,border-color,box-shadow] duration-(--duration-fast) ease-out focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed bg-button-destructive text-button-destructive-text hover:not-disabled:bg-button-destructive-hover hover:not-disabled:text-button-destructive-text-hover focus-visible:shadow-button-focus-destructive focus-visible:outline-error-primary disabled:bg-disabled disabled:text-white h-control-md px-base label-label-2-medium"
+ ],
+ "button destructive lg": [
+  "relative inline-flex items-center justify-center gap-xs shrink-0 whitespace-nowrap select-none cursor-pointer no-underline rounded-control border border-transparent font-primary transition-[background-color,color,border-color,box-shadow] duration-(--duration-fast) ease-out focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed bg-button-destructive text-button-destructive-text hover:not-disabled:bg-button-destructive-hover hover:not-disabled:text-button-destructive-text-hover focus-visible:shadow-button-focus-destructive focus-visible:outline-error-primary disabled:bg-disabled disabled:text-white h-control-lg px-lg label-label-1-medium"
+ ],
+ "button success sm": [
+  "relative inline-flex items-center justify-center shrink-0 whitespace-nowrap select-none cursor-pointer no-underline rounded-control border border-transparent font-primary transition-[background-color,color,border-color,box-shadow] duration-(--duration-fast) ease-out focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed bg-button-success text-button-success-text hover:not-disabled:bg-button-success-hover hover:not-disabled:text-button-success-text-hover focus-visible:shadow-button-focus-success focus-visible:outline-success-primary disabled:bg-disabled disabled:text-white h-control-sm px-sm gap-xxs label-label-3-medium"
+ ],
+ "button success md": [
+  "relative inline-flex items-center justify-center gap-xs shrink-0 whitespace-nowrap select-none cursor-pointer no-underline rounded-control border border-transparent font-primary transition-[background-color,color,border-color,box-shadow] duration-(--duration-fast) ease-out focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed bg-button-success text-button-success-text hover:not-disabled:bg-button-success-hover hover:not-disabled:text-button-success-text-hover focus-visible:shadow-button-focus-success focus-visible:outline-success-primary disabled:bg-disabled disabled:text-white h-control-md px-base label-label-2-medium"
+ ],
+ "button success lg": [
+  "relative inline-flex items-center justify-center gap-xs shrink-0 whitespace-nowrap select-none cursor-pointer no-underline rounded-control border border-transparent font-primary transition-[background-color,color,border-color,box-shadow] duration-(--duration-fast) ease-out focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed bg-button-success text-button-success-text hover:not-disabled:bg-button-success-hover hover:not-disabled:text-button-success-text-hover focus-visible:shadow-button-focus-success focus-visible:outline-success-primary disabled:bg-disabled disabled:text-white h-control-lg px-lg label-label-1-medium"
+ ],
+ "button link sm": [
+  "relative inline-flex items-center justify-center shrink-0 whitespace-nowrap select-none cursor-pointer no-underline border-transparent font-primary transition-[background-color,color,border-color,box-shadow] duration-(--duration-fast) ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary disabled:cursor-not-allowed aria-disabled:cursor-not-allowed h-auto! p-0! border-0 rounded-sm text-link [font:inherit] hover:not-disabled:text-link-hover hover:not-disabled:underline underline-offset-3 disabled:text-disabled h-control-sm px-sm gap-xxs label-label-3-medium"
+ ],
+ "button link md": [
+  "relative inline-flex items-center justify-center gap-xs shrink-0 whitespace-nowrap select-none cursor-pointer no-underline border-transparent font-primary transition-[background-color,color,border-color,box-shadow] duration-(--duration-fast) ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary disabled:cursor-not-allowed aria-disabled:cursor-not-allowed h-auto! p-0! border-0 rounded-sm text-link [font:inherit] hover:not-disabled:text-link-hover hover:not-disabled:underline underline-offset-3 disabled:text-disabled h-control-md px-base label-label-2-medium"
+ ],
+ "button link lg": [
+  "relative inline-flex items-center justify-center gap-xs shrink-0 whitespace-nowrap select-none cursor-pointer no-underline border-transparent font-primary transition-[background-color,color,border-color,box-shadow] duration-(--duration-fast) ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary disabled:cursor-not-allowed aria-disabled:cursor-not-allowed h-auto! p-0! border-0 rounded-sm text-link [font:inherit] hover:not-disabled:text-link-hover hover:not-disabled:underline underline-offset-3 disabled:text-disabled h-control-lg px-lg label-label-1-medium"
+ ],
+ "button icon": [
+  "relative inline-flex items-center justify-center gap-xs shrink-0 whitespace-nowrap select-none cursor-pointer no-underline rounded-control border border-transparent font-primary transition-[background-color,color,border-color,box-shadow] duration-(--duration-fast) ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary disabled:cursor-not-allowed aria-disabled:cursor-not-allowed bg-button-primary text-button-primary-text hover:not-disabled:bg-button-primary-hover hover:not-disabled:text-button-primary-text-hover focus-visible:shadow-button-focus-primary disabled:bg-disabled disabled:text-white h-control-md label-label-2-medium px-0 w-control-md",
+  "inline-flex leading-none"
+ ],
+ "button loading": [
+  "relative inline-flex items-center justify-center gap-xs shrink-0 whitespace-nowrap select-none no-underline rounded-control border border-transparent font-primary transition-[background-color,color,border-color,box-shadow] duration-(--duration-fast) ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary disabled:cursor-not-allowed bg-button-primary text-button-primary-text hover:not-disabled:bg-button-primary-hover hover:not-disabled:text-button-primary-text-hover focus-visible:shadow-button-focus-primary disabled:bg-disabled disabled:text-white h-control-md px-base label-label-2-medium cursor-progress aria-disabled:cursor-progress",
+  "inline-flex leading-none",
+  "inline-flex leading-none text-current",
+  "motion-safe:animate-spin"
+ ],
+ "button disabled": [
+  "relative inline-flex items-center justify-center gap-xs shrink-0 whitespace-nowrap select-none cursor-pointer no-underline rounded-control border border-transparent font-primary transition-[background-color,color,border-color,box-shadow] duration-(--duration-fast) ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary disabled:cursor-not-allowed aria-disabled:cursor-not-allowed bg-button-primary text-button-primary-text hover:not-disabled:bg-button-primary-hover hover:not-disabled:text-button-primary-text-hover focus-visible:shadow-button-focus-primary disabled:bg-disabled disabled:text-white h-control-md px-base label-label-2-medium"
+ ],
+ "button full": [
+  "relative items-center justify-center gap-xs shrink-0 whitespace-nowrap select-none cursor-pointer no-underline rounded-control border border-transparent font-primary transition-[background-color,color,border-color,box-shadow] duration-(--duration-fast) ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary disabled:cursor-not-allowed aria-disabled:cursor-not-allowed bg-button-primary text-button-primary-text hover:not-disabled:bg-button-primary-hover hover:not-disabled:text-button-primary-text-hover focus-visible:shadow-button-focus-primary disabled:bg-disabled disabled:text-white h-control-md px-base label-label-2-medium flex w-full",
+  "inline-flex leading-none",
+  "inline-flex leading-none"
+ ],
+ "button href": [
+  "relative inline-flex items-center justify-center gap-xs shrink-0 whitespace-nowrap select-none cursor-pointer no-underline rounded-control border font-primary transition-[background-color,color,border-color,box-shadow] duration-(--duration-fast) ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary disabled:cursor-not-allowed aria-disabled:cursor-not-allowed bg-primary text-primary border-primary shadow-elevation-raised hover:not-disabled:bg-primary-hover focus-visible:shadow-button-focus-secondary disabled:bg-disabled-alt disabled:text-disabled disabled:border-disabled-alt disabled:shadow-none h-control-md px-base label-label-2-medium"
+ ],
+ "input sm": [
+  "flex items-center gap-xs bg-primary text-primary border border-primary rounded-control shadow-elevation-raised transition-[border-color,box-shadow] duration-(--duration-fast) hover:border-primary-solid h-control-sm px-xs body-body-3-regular focus-within:border-accent-primary focus-within:shadow-button-focus-primary",
+  "h-full min-w-0 flex-1 border-0 bg-transparent p-0 font-primary text-inherit outline-none placeholder:text-placeholder disabled:cursor-not-allowed [font-size:inherit] [line-height:inherit] [font-weight:inherit]"
+ ],
+ "input md": [
+  "flex items-center gap-xs bg-primary text-primary border border-primary rounded-control shadow-elevation-raised transition-[border-color,box-shadow] duration-(--duration-fast) hover:border-primary-solid h-control-md px-sm body-body-3-regular focus-within:border-accent-primary focus-within:shadow-button-focus-primary",
+  "h-full min-w-0 flex-1 border-0 bg-transparent p-0 font-primary text-inherit outline-none placeholder:text-placeholder disabled:cursor-not-allowed [font-size:inherit] [line-height:inherit] [font-weight:inherit]"
+ ],
+ "input lg": [
+  "flex items-center gap-xs bg-primary text-primary border border-primary rounded-control shadow-elevation-raised transition-[border-color,box-shadow] duration-(--duration-fast) hover:border-primary-solid h-control-lg px-base body-body-2-regular focus-within:border-accent-primary focus-within:shadow-button-focus-primary",
+  "h-full min-w-0 flex-1 border-0 bg-transparent p-0 font-primary text-inherit outline-none placeholder:text-placeholder disabled:cursor-not-allowed [font-size:inherit] [line-height:inherit] [font-weight:inherit]"
+ ],
+ "input invalid": [
+  "flex items-center gap-xs bg-primary text-primary border rounded-control shadow-elevation-raised transition-[border-color,box-shadow] duration-(--duration-fast) h-control-md px-sm body-body-3-regular border-error-primary hover:border-error-primary focus-within:border-error-primary focus-within:shadow-button-focus-destructive",
+  "inline-flex leading-none text-icon-tertiary",
+  "h-full min-w-0 flex-1 border-0 bg-transparent p-0 font-primary text-inherit outline-none placeholder:text-placeholder disabled:cursor-not-allowed [font-size:inherit] [line-height:inherit] [font-weight:inherit]"
+ ],
+ "input disabled": [
+  "flex items-center gap-xs border rounded-control transition-[border-color,box-shadow] duration-(--duration-fast) h-control-md px-sm body-body-3-regular focus-within:border-accent-primary focus-within:shadow-button-focus-primary bg-disabled-alt border-disabled-alt hover:border-disabled-alt text-disabled shadow-none",
+  "h-full min-w-0 flex-1 border-0 bg-transparent p-0 font-primary text-inherit outline-none placeholder:text-placeholder disabled:cursor-not-allowed [font-size:inherit] [line-height:inherit] [font-weight:inherit]",
+  "inline-flex leading-none text-icon-disabled"
+ ],
+ "textarea": [
+  "block w-full min-h-control-lg px-sm py-xs font-primary body-body-3-regular outline-none placeholder:text-placeholder bg-primary text-primary border border-primary rounded-control shadow-elevation-raised transition-[border-color,box-shadow] duration-(--duration-fast) hover:border-primary-solid resize-y focus:border-accent-primary focus:shadow-button-focus-primary disabled:bg-disabled-alt disabled:border-disabled-alt disabled:text-disabled disabled:shadow-none disabled:cursor-not-allowed"
+ ],
+ "textarea invalid": [
+  "block w-full min-h-control-lg px-sm py-xs font-primary body-body-3-regular outline-none placeholder:text-placeholder bg-primary text-primary border rounded-control shadow-elevation-raised transition-[border-color,box-shadow] duration-(--duration-fast) resize-y border-error-primary hover:border-error-primary focus:border-error-primary focus:shadow-button-focus-destructive disabled:bg-disabled-alt disabled:border-disabled-alt disabled:text-disabled disabled:shadow-none disabled:cursor-not-allowed"
+ ],
+ "textarea disabled": [
+  "block w-full min-h-control-lg px-sm py-xs font-primary body-body-3-regular outline-none placeholder:text-placeholder bg-primary text-primary border border-primary rounded-control shadow-elevation-raised transition-[border-color,box-shadow] duration-(--duration-fast) hover:border-primary-solid resize-none focus:border-accent-primary focus:shadow-button-focus-primary disabled:bg-disabled-alt disabled:border-disabled-alt disabled:text-disabled disabled:shadow-none disabled:cursor-not-allowed"
+ ],
+ "select": [
+  "group flex w-full cursor-pointer items-center gap-xs text-left font-primary outline-none bg-primary text-primary border border-primary rounded-control shadow-elevation-raised transition-[border-color,box-shadow] duration-(--duration-fast) hover:border-primary-solid h-control-md px-sm body-body-3-regular focus-visible:border-accent-primary focus-visible:shadow-button-focus-primary data-[state=open]:border-accent-primary data-[state=open]:shadow-button-focus-primary disabled:cursor-not-allowed disabled:border-disabled-alt disabled:bg-disabled-alt disabled:text-disabled disabled:shadow-none data-[placeholder]:text-placeholder",
+  "min-w-0 flex-1 truncate",
+  "shrink-0 text-icon-tertiary transition-transform duration-(--duration-fast) group-data-[state=open]:rotate-180"
+ ],
+ "select invalid": [
+  "group flex w-full cursor-pointer items-center gap-xs text-left font-primary outline-none bg-primary text-primary border rounded-control shadow-elevation-raised transition-[border-color,box-shadow] duration-(--duration-fast) h-control-sm px-xs body-body-3-regular data-[state=open]:border-accent-primary data-[state=open]:shadow-button-focus-primary border-error-primary hover:border-error-primary focus-visible:border-error-primary focus-visible:shadow-button-focus-destructive disabled:cursor-not-allowed disabled:border-disabled-alt disabled:bg-disabled-alt disabled:text-disabled disabled:shadow-none data-[placeholder]:text-placeholder",
+  "min-w-0 flex-1 truncate",
+  "shrink-0 text-icon-tertiary transition-transform duration-(--duration-fast) group-data-[state=open]:rotate-180"
+ ],
+ "checkbox": [
+  "inline-flex items-start gap-xs",
+  "peer group mt-xxxs inline-flex size-(--size-lg) shrink-0 cursor-pointer items-center justify-center rounded-sm border border-icon-tertiary bg-primary text-icon-white hover:border-icon-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary data-[state=checked]:border-(--bg-accent-solid) data-[state=checked]:bg-accent-solid data-[state=indeterminate]:border-(--bg-accent-solid) data-[state=indeterminate]:bg-accent-solid disabled:cursor-not-allowed disabled:border-disabled disabled:bg-disabled-alt disabled:text-icon-disabled",
+  "flex flex-col gap-xxxs",
+  "inline-block text-primary cursor-default [&[for]]:cursor-pointer body-body-3-regular",
+  "body-body-3-regular text-tertiary"
+ ],
+ "checkbox checked": [
+  "inline-flex items-start gap-xs",
+  "peer group mt-xxxs inline-flex size-(--size-lg) shrink-0 cursor-pointer items-center justify-center rounded-sm border border-icon-tertiary bg-primary text-icon-white hover:border-icon-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary data-[state=checked]:border-(--bg-accent-solid) data-[state=checked]:bg-accent-solid data-[state=indeterminate]:border-(--bg-accent-solid) data-[state=indeterminate]:bg-accent-solid disabled:cursor-not-allowed disabled:border-disabled disabled:bg-disabled-alt disabled:text-icon-disabled",
+  "inline-flex",
+  "flex flex-col gap-xxxs",
+  "inline-block text-primary cursor-default [&[for]]:cursor-pointer body-body-3-regular"
+ ],
+ "checkbox invalid": [
+  "inline-flex items-start gap-xs",
+  "peer group mt-xxxs inline-flex size-(--size-lg) shrink-0 cursor-pointer items-center justify-center rounded-sm border bg-primary text-icon-white hover:border-icon-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary data-[state=checked]:border-(--bg-accent-solid) data-[state=checked]:bg-accent-solid data-[state=indeterminate]:border-(--bg-accent-solid) data-[state=indeterminate]:bg-accent-solid border-error-primary disabled:cursor-not-allowed disabled:border-disabled disabled:bg-disabled-alt disabled:text-icon-disabled",
+  "flex flex-col gap-xxxs",
+  "inline-block text-disabled cursor-not-allowed [&[for]]:cursor-not-allowed body-body-3-regular"
+ ],
+ "radio": [
+  "flex flex-col gap-sm",
+  "inline-flex items-start gap-xs",
+  "mt-xxxs inline-flex size-(--size-lg) shrink-0 cursor-pointer items-center justify-center rounded-full border border-icon-tertiary bg-primary hover:border-icon-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary data-[state=checked]:border-(--bg-accent-solid) data-[state=checked]:bg-accent-solid disabled:cursor-not-allowed disabled:border-disabled disabled:bg-disabled-alt",
+  "size-(--size-xs) rounded-full bg-icon-white [[data-disabled]_&]:bg-icon-disabled",
+  "flex flex-col gap-xxxs",
+  "inline-block text-primary cursor-default [&[for]]:cursor-pointer body-body-3-regular",
+  "inline-flex items-start gap-xs",
+  "mt-xxxs inline-flex size-(--size-lg) shrink-0 cursor-pointer items-center justify-center rounded-full border border-icon-tertiary bg-primary hover:border-icon-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary data-[state=checked]:border-(--bg-accent-solid) data-[state=checked]:bg-accent-solid disabled:cursor-not-allowed disabled:border-disabled disabled:bg-disabled-alt",
+  "flex flex-col gap-xxxs",
+  "inline-block text-disabled cursor-not-allowed [&[for]]:cursor-not-allowed body-body-3-regular"
+ ],
+ "switch": [
+  "inline-flex items-start gap-xs",
+  "group relative mt-px inline-flex shrink-0 cursor-pointer items-center rounded-full bg-icon-tertiary transition-colors duration-(--duration-fast) h-(--size-xl) w-(--size-4xl) hover:bg-icon-secondary data-[state=checked]:bg-accent-solid data-[state=checked]:hover:bg-accent-solid-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary disabled:cursor-not-allowed disabled:bg-disabled-alt",
+  "pointer-events-none block translate-x-xxxs rounded-full bg-white shadow-elevation-sm transition-transform duration-(--duration-fast) size-(--size-lg) data-[state=checked]:translate-x-[calc(var(--size-xl)+var(--space-xxxs))] group-disabled:bg-disabled group-disabled:shadow-none",
+  "flex flex-col gap-xxxs",
+  "inline-block text-primary cursor-default [&[for]]:cursor-pointer body-body-3-regular"
+ ],
+ "switch sm checked": [
+  "inline-flex items-start gap-xs",
+  "group relative mt-px inline-flex shrink-0 cursor-pointer items-center rounded-full bg-icon-tertiary transition-colors duration-(--duration-fast) h-(--size-lg) w-(--size-3xl) hover:bg-icon-secondary data-[state=checked]:bg-accent-solid data-[state=checked]:hover:bg-accent-solid-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary disabled:cursor-not-allowed disabled:bg-disabled-alt",
+  "pointer-events-none block translate-x-xxxs rounded-full bg-white shadow-elevation-sm transition-transform duration-(--duration-fast) size-(--size-md) data-[state=checked]:translate-x-[calc(var(--size-lg)+var(--space-xxxs))] group-disabled:bg-disabled group-disabled:shadow-none",
+  "flex flex-col gap-xxxs",
+  "inline-block text-primary cursor-default [&[for]]:cursor-pointer body-body-3-regular"
+ ],
+ "badge neutral soft": [
+  "inline-flex h-(--size-2xl) items-center gap-xxs whitespace-nowrap rounded-control border border-transparent px-xs label-label-3-medium bg-tertiary text-secondary"
+ ],
+ "badge neutral solid": [
+  "inline-flex h-(--size-2xl) items-center gap-xxs whitespace-nowrap rounded-control border border-transparent px-xs label-label-3-medium bg-black-solid text-on-dark-color"
+ ],
+ "badge neutral outline": [
+  "inline-flex h-(--size-2xl) items-center gap-xxs whitespace-nowrap rounded-control border px-xs label-label-3-medium border-primary text-secondary"
+ ],
+ "badge accent soft": [
+  "inline-flex h-(--size-2xl) items-center gap-xxs whitespace-nowrap rounded-control border border-transparent px-xs label-label-3-medium bg-accent-primary text-accent-primary"
+ ],
+ "badge accent solid": [
+  "inline-flex h-(--size-2xl) items-center gap-xxs whitespace-nowrap rounded-control border border-transparent px-xs label-label-3-medium bg-accent-solid text-on-accent"
+ ],
+ "badge accent outline": [
+  "inline-flex h-(--size-2xl) items-center gap-xxs whitespace-nowrap rounded-control border px-xs label-label-3-medium border-accent-primary text-accent-primary"
+ ],
+ "badge error soft": [
+  "inline-flex h-(--size-2xl) items-center gap-xxs whitespace-nowrap rounded-control border border-transparent px-xs label-label-3-medium bg-error-primary text-error-primary"
+ ],
+ "badge error solid": [
+  "inline-flex h-(--size-2xl) items-center gap-xxs whitespace-nowrap rounded-control border border-transparent px-xs label-label-3-medium bg-error-secondary text-on-dark-color"
+ ],
+ "badge error outline": [
+  "inline-flex h-(--size-2xl) items-center gap-xxs whitespace-nowrap rounded-control border px-xs label-label-3-medium border-error-primary text-error-primary"
+ ],
+ "badge success soft": [
+  "inline-flex h-(--size-2xl) items-center gap-xxs whitespace-nowrap rounded-control border border-transparent px-xs label-label-3-medium bg-success-primary text-success-primary-hover"
+ ],
+ "badge success solid": [
+  "inline-flex h-(--size-2xl) items-center gap-xxs whitespace-nowrap rounded-control border border-transparent px-xs label-label-3-medium bg-success-secondary text-on-dark-color"
+ ],
+ "badge success outline": [
+  "inline-flex h-(--size-2xl) items-center gap-xxs whitespace-nowrap rounded-control border px-xs label-label-3-medium border-success-primary text-success-primary-hover"
+ ],
+ "badge warning soft": [
+  "inline-flex h-(--size-2xl) items-center gap-xxs whitespace-nowrap rounded-control border border-transparent px-xs label-label-3-medium bg-warning-primary text-warning-primary-hover"
+ ],
+ "badge warning solid": [
+  "inline-flex h-(--size-2xl) items-center gap-xxs whitespace-nowrap rounded-control border border-transparent px-xs label-label-3-medium bg-warning-secondary text-on-dark-color"
+ ],
+ "badge warning outline": [
+  "inline-flex h-(--size-2xl) items-center gap-xxs whitespace-nowrap rounded-control border px-xs label-label-3-medium border-warning-primary text-warning-primary-hover"
+ ],
+ "badge info soft": [
+  "inline-flex h-(--size-2xl) items-center gap-xxs whitespace-nowrap rounded-control border border-transparent px-xs label-label-3-medium bg-info-primary text-info-primary-hover"
+ ],
+ "badge info solid": [
+  "inline-flex h-(--size-2xl) items-center gap-xxs whitespace-nowrap rounded-control border border-transparent px-xs label-label-3-medium bg-info-secondary text-on-dark-color"
+ ],
+ "badge info outline": [
+  "inline-flex h-(--size-2xl) items-center gap-xxs whitespace-nowrap rounded-control border px-xs label-label-3-medium border-info-primary text-info-primary-hover"
+ ],
+ "badge offer soft": [
+  "inline-flex h-(--size-2xl) items-center gap-xxs whitespace-nowrap rounded-control border border-transparent px-xs label-label-3-medium bg-offer-primary text-offer-primary-hover"
+ ],
+ "badge offer solid": [
+  "inline-flex h-(--size-2xl) items-center gap-xxs whitespace-nowrap rounded-control border border-transparent px-xs label-label-3-medium bg-offer-secondary text-on-dark-color"
+ ],
+ "badge offer outline": [
+  "inline-flex h-(--size-2xl) items-center gap-xxs whitespace-nowrap rounded-control border px-xs label-label-3-medium border-offer-primary text-offer-primary-hover"
+ ],
+ "badge dot": [
+  "inline-flex h-(--size-2xl) items-center gap-xxs whitespace-nowrap rounded-control border border-transparent px-xs label-label-3-medium bg-tertiary text-secondary",
+  "size-(--size-sm) rounded-full bg-current"
+ ],
+ "avatar": [
+  "relative inline-flex shrink-0 select-none items-center justify-center overflow-hidden bg-tertiary text-secondary size-(--size-4xl) label-label-2-semibold rounded-full"
+ ],
+ "card": [
+  "flex min-w-0 flex-col rounded-xl border border-secondary bg-primary text-primary shadow-elevation-raised",
+  "flex flex-col gap-xxs px-lg pt-lg",
+  "m-0 text-primary label-label-1-semibold",
+  "m-0 text-secondary body-body-3-regular",
+  "px-lg py-base",
+  "flex items-center justify-end gap-xs px-lg pb-lg"
+ ],
+ "card interactive": [
+  "flex min-w-0 flex-col rounded-xl border border-secondary bg-primary text-primary shadow-elevation-raised cursor-pointer transition-[box-shadow,border-color] duration-(--duration-fast) hover:border-primary hover:shadow-elevation-md"
+ ],
+ "tabs": [
+  "flex min-w-0 flex-col gap-base",
+  "flex items-center gap-lg border-b border-secondary",
+  "inline-flex cursor-pointer items-center gap-xs whitespace-nowrap border-0 bg-transparent font-primary text-secondary label-label-2-medium transition-[color,background-color,box-shadow] duration-(--duration-fast) hover:not-disabled:text-primary data-[state=active]:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary disabled:cursor-not-allowed disabled:text-disabled -mb-px h-control-md border-b-2 border-solid border-transparent px-0 data-[state=active]:border-current focus-visible:rounded-sm",
+  "inline-flex h-(--size-xl) min-w-(--size-xl) items-center justify-center rounded-full bg-tertiary px-xxs text-secondary label-label-3-medium",
+  "inline-flex cursor-pointer items-center gap-xs whitespace-nowrap border-0 bg-transparent font-primary text-secondary label-label-2-medium transition-[color,background-color,box-shadow] duration-(--duration-fast) hover:not-disabled:text-primary data-[state=active]:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary disabled:cursor-not-allowed disabled:text-disabled -mb-px h-control-md border-b-2 border-solid border-transparent px-0 data-[state=active]:border-current focus-visible:rounded-sm",
+  "inline-flex leading-none",
+  "min-w-0 outline-none focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary"
+ ],
+ "tabs pill": [
+  "flex min-w-0 flex-col gap-base",
+  "flex items-center gap-xxxs rounded-lg bg-tertiary p-xxxs self-stretch *:flex-1 *:justify-center",
+  "inline-flex cursor-pointer items-center gap-xs whitespace-nowrap border-0 bg-transparent font-primary text-secondary label-label-2-medium transition-[color,background-color,box-shadow] duration-(--duration-fast) hover:not-disabled:text-primary data-[state=active]:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary disabled:cursor-not-allowed disabled:text-disabled h-control-sm rounded-md px-sm data-[state=active]:bg-primary data-[state=active]:shadow-elevation-sm",
+  "inline-flex cursor-pointer items-center gap-xs whitespace-nowrap border-0 bg-transparent font-primary text-secondary label-label-2-medium transition-[color,background-color,box-shadow] duration-(--duration-fast) hover:not-disabled:text-primary data-[state=active]:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary disabled:cursor-not-allowed disabled:text-disabled h-control-sm rounded-md px-sm data-[state=active]:bg-primary data-[state=active]:shadow-elevation-sm"
+ ],
+ "tabs line": [
+  "flex min-w-0 flex-col gap-base",
+  "flex items-center gap-lg border-b border-secondary",
+  "inline-flex cursor-pointer items-center gap-xs whitespace-nowrap border-0 bg-transparent font-primary text-secondary label-label-2-medium transition-[color,background-color,box-shadow] duration-(--duration-fast) hover:not-disabled:text-primary data-[state=active]:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary disabled:cursor-not-allowed disabled:text-disabled -mb-px h-control-md border-b-2 border-solid border-transparent px-0 data-[state=active]:border-current focus-visible:rounded-sm"
+ ],
+ "dialog trigger": [
+  "relative inline-flex items-center justify-center gap-xs shrink-0 whitespace-nowrap select-none cursor-pointer no-underline rounded-control border border-transparent font-primary transition-[background-color,color,border-color,box-shadow] duration-(--duration-fast) ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary disabled:cursor-not-allowed aria-disabled:cursor-not-allowed bg-button-primary text-button-primary-text hover:not-disabled:bg-button-primary-hover hover:not-disabled:text-button-primary-text-hover focus-visible:shadow-button-focus-primary disabled:bg-disabled disabled:text-white h-control-md px-base label-label-2-medium"
+ ]
+}

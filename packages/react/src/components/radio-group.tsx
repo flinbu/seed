@@ -29,7 +29,7 @@ export const Radio = React.forwardRef<HTMLButtonElement, RadioProps>(function Ra
   const control = (
     <RadixRadio.Item ref={ref} id={cid} disabled={disabled} aria-describedby={description ? `${cid}-desc` : undefined}
       className={cn("mt-xxxs inline-flex size-(--size-lg) shrink-0 cursor-pointer items-center justify-center rounded-full border border-icon-tertiary bg-primary",
-        "hover:border-icon-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary",
+        "hover:border-icon-secondary focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-(--focus-offset) focus-visible:outline-accent-primary",
         "data-[state=checked]:border-(--bg-accent-solid) data-[state=checked]:bg-accent-solid",
         invalid && "border-error-primary",
         "disabled:cursor-not-allowed disabled:border-disabled disabled:bg-disabled-alt", label || description ? "" : className)} {...rest}>

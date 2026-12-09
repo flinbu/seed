@@ -19,7 +19,7 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(function 
       className={cn("group relative mt-px inline-flex shrink-0 cursor-pointer items-center rounded-full bg-icon-tertiary transition-colors duration-(--duration-fast)",
         size === "sm" ? "h-(--size-lg) w-(--size-3xl)" : "h-(--size-xl) w-(--size-4xl)",
         "hover:bg-icon-secondary data-[state=checked]:bg-accent-solid data-[state=checked]:hover:bg-accent-solid-hover",
-        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary",
+        "focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-(--focus-offset) focus-visible:outline-accent-primary",
         "disabled:cursor-not-allowed disabled:bg-disabled-alt", label || description ? "" : className)} {...rest}>
       <RadixSwitch.Thumb className={cn("pointer-events-none block translate-x-xxxs rounded-full bg-white shadow-elevation-sm transition-transform duration-(--duration-fast)",
         size === "sm" ? "size-(--size-md) data-[state=checked]:translate-x-[calc(var(--size-lg)+var(--space-xxxs))]" : "size-(--size-lg) data-[state=checked]:translate-x-[calc(var(--size-xl)+var(--space-xxxs))]",

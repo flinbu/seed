@@ -1,13 +1,21 @@
 import * as React from "react";
 import { cn } from "../lib/cn.js";
+import { recipeAttr } from "../lib/recipe.js";
+
+/** Recipes (Character): outlined has a border and a faint raise (Seed's own), bordered is flat with a border,
+ * raised drops the border for a soft shadow. Corners follow radius-container. */
+export type CardRecipe = "outlined" | "bordered" | "raised";
 
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Hover elevation and pointer cursor, for a card that opens something. Put the real link or button inside. */
   interactive?: boolean;
+  /** This card's recipe, over the theme root's (data-seed-recipes): outlined (Seed's own), bordered or raised. */
+  recipe?: CardRecipe;
 }
-export const Card = React.forwardRef<HTMLDivElement, CardProps>(function Card({ interactive, className, ...rest }, ref) {
-  return <div ref={ref} className={cn("flex min-w-0 flex-col rounded-xl border border-secondary bg-primary text-primary shadow-elevation-raised",
-    interactive && "cursor-pointer transition-[box-shadow,border-color] duration-(--duration-fast) hover:border-primary hover:shadow-elevation-md", className)} {...rest} />;
+export const Card = React.forwardRef<HTMLDivElement, CardProps>(function Card({ interactive, recipe, className, ...rest }, ref) {
+  return <div ref={ref} {...recipeAttr(recipe)} className={cn("flex min-w-0 flex-col rounded-container border border-secondary bg-primary text-primary shadow-elevation-raised",
+    "card-bordered:shadow-none card-raised:border-transparent card-raised:shadow-elevation-md",
+    interactive && "cursor-pointer transition-[box-shadow,border-color] duration-(--duration-fast) hover:border-primary hover:shadow-elevation-md card-raised:hover:border-transparent card-raised:hover:shadow-elevation-lg", className)} {...rest} />;
 });
 export const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(function CardHeader({ className, ...rest }, ref) {
   return <div ref={ref} className={cn("flex flex-col gap-xxs px-lg pt-lg", className)} {...rest} />;

@@ -21,7 +21,7 @@ export const AccordionTrigger = React.forwardRef<HTMLButtonElement, AccordionTri
     <A.Header asChild>
       {React.createElement(`h${level}`, { className: "m-0 flex" },
         <A.Trigger ref={ref} className={cn("group flex flex-1 cursor-pointer items-center justify-between gap-base border-0 bg-transparent py-base text-left font-primary text-primary label-label-1-medium",
-          "hover:text-primary focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary disabled:cursor-not-allowed disabled:text-disabled", className)} {...rest}>
+          "hover:text-primary focus-visible:rounded-sm focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-(--focus-offset) focus-visible:outline-accent-primary disabled:cursor-not-allowed disabled:text-disabled", className)} {...rest}>
           {children}
           <ChevronDownGlyph className="shrink-0 text-icon-tertiary transition-transform duration-(--duration-base) group-data-[state=open]:rotate-180 motion-reduce:transition-none" />
         </A.Trigger>)}

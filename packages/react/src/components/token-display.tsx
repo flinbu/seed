@@ -118,7 +118,7 @@ export const ColorScale = React.forwardRef<HTMLDivElement, ColorScaleProps>(func
           const cell = "flex min-w-0 flex-1 flex-col gap-xxs text-left";
           return selectable ? (
             <button key={s.label} type="button" role="radio" aria-checked={on} aria-label={label} data-label={s.label} tabIndex={on || (sel == null && i === 0) ? 0 : -1} onClick={() => pick(s.label)}
-              className={cn(cell, "group/step cursor-pointer rounded-sm border-0 bg-transparent p-0 font-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary [&:hover>span:first-child]:-translate-y-(--size-xxs)")}>{body}</button>
+              className={cn(cell, "group/step cursor-pointer rounded-sm border-0 bg-transparent p-0 font-primary focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-(--focus-offset) focus-visible:outline-accent-primary [&:hover>span:first-child]:-translate-y-(--size-xxs)")}>{body}</button>
           ) : <span key={s.label} role="listitem" aria-label={label} title={c ? toHex(c) : s.color} className={cell}>{body}</span>;
         })}
       </div>

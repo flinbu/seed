@@ -4,13 +4,35 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../lib/cn.js";
 import { renderIcon, type IconProp, type IconSize } from "../lib/icon.js";
 import { Spinner } from "./spinner.js";
+import { recipeAttr } from "../lib/recipe.js";
+
+/* Recipes (Character): solid is Seed's own. tactile raises the button on a lip in a darker step of its own color,
+   with a light top edge; pressing sinks it by the lip's height. With reduced motion a press dims instead of moving.
+   Ghost and link buttons stay flat. The lip and its colors are tokens (lip-height, button-*-lip, shadow-lip-*).
+   Layout: a tactile button takes the lip's height below it (margin-bottom: var(--lip-height)), so the lip never
+   covers what comes next. While pressed, a ::before fills the lip's height above the sunk button, so a press that
+   started on its top edge stays on it. A disabled or loading (aria-disabled) button doesn't sink. A secondary button
+   keeps its border-primary edge; its lip (button-secondary-lip) is lighter than the page in Dark. */
+export type ButtonRecipe = "solid" | "tactile";
+// Written out in full: Tailwind finds classes by reading the source, so they can't be put together at run time.
+const TACTILE_PRESS = "button-tactile:mb-(--lip-height) button-tactile:disabled:shadow-none button-tactile:motion-safe:active:not-disabled:not-aria-disabled:translate-y-(--lip-height) button-tactile:motion-safe:active:not-disabled:not-aria-disabled:shadow-none button-tactile:motion-safe:active:not-disabled:not-aria-disabled:before:absolute button-tactile:motion-safe:active:not-disabled:not-aria-disabled:before:inset-x-0 button-tactile:motion-safe:active:not-disabled:not-aria-disabled:before:bottom-full button-tactile:motion-safe:active:not-disabled:not-aria-disabled:before:h-(--lip-height) button-tactile:motion-reduce:active:not-disabled:not-aria-disabled:brightness-90";
+const TACTILE: Record<"primary" | "secondary" | "tertiary" | "ghost" | "destructive" | "success" | "link", string> = {
+  primary: `${TACTILE_PRESS} button-tactile:shadow-lip-primary button-tactile:focus-visible:shadow-[var(--lip-primary),var(--button-focus-primary)]`,
+  secondary: `${TACTILE_PRESS} button-tactile:shadow-lip-secondary button-tactile:focus-visible:shadow-[var(--lip-secondary),var(--button-focus-secondary)] button-tactile:disabled:shadow-none`,
+  tertiary: `${TACTILE_PRESS} button-tactile:shadow-lip-secondary button-tactile:focus-visible:shadow-[var(--lip-secondary),var(--button-focus-tertiary)]`,
+  ghost: "",
+  destructive: `${TACTILE_PRESS} button-tactile:shadow-lip-destructive button-tactile:focus-visible:shadow-[var(--lip-destructive),var(--button-focus-destructive)]`,
+  success: `${TACTILE_PRESS} button-tactile:shadow-lip-success button-tactile:focus-visible:shadow-[var(--lip-success),var(--button-focus-success)]`,
+  link: "",
+};
 
 export const buttonVariants = cva(
   [
     "relative inline-flex items-center justify-center gap-xs shrink-0 whitespace-nowrap select-none cursor-pointer no-underline",
     "rounded-control border border-transparent font-primary",
     "transition-[background-color,color,border-color,box-shadow] duration-(--duration-fast) ease-out",
-    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary",
+    "button-tactile:transition-[background-color,color,border-color,box-shadow,translate,filter]",
+    "focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-(--focus-offset) focus-visible:outline-accent-primary",
     "disabled:cursor-not-allowed aria-disabled:cursor-not-allowed",
   ],
   {
@@ -56,15 +78,17 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   href?: string;
   /** Renders your own element (for example a router Link) with the button's styling. */
   asChild?: boolean;
+  /** This button's recipe, over the theme root's (data-seed-recipes). solid is Seed's own; tactile stands on a lip and sinks when pressed. */
+  recipe?: ButtonRecipe;
 }
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { variant = "primary", size = "md", icon, leftIcon, rightIcon, loading = false, fullWidth, href, asChild, className, children, disabled, type, onClick, ...rest },
+  { variant = "primary", size = "md", icon, leftIcon, rightIcon, loading = false, fullWidth, href, asChild, recipe, className, children, disabled, type, onClick, ...rest },
   ref,
 ) {
   const s = size ?? "md";
   const iconOnly = !!icon;
-  const classes = cn(buttonVariants({ variant, size: s, iconOnly, fullWidth }), loading && "cursor-progress aria-disabled:cursor-progress", className);
+  const classes = cn(buttonVariants({ variant, size: s, iconOnly, fullWidth }), TACTILE[variant ?? "primary"], loading && "cursor-progress aria-disabled:cursor-progress", className);
   // While loading the button keeps its colors and focus but ignores clicks, including a form submit.
   const click = (blocked: boolean) => (e: React.MouseEvent<HTMLButtonElement>) => {
     if (blocked) { e.preventDefault(); return; }
@@ -78,16 +102,16 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
       {!iconOnly && rightIcon ? <span className="inline-flex leading-none">{renderIcon(rightIcon, ICON[s])}</span> : null}
     </>
   );
-  if (asChild) return <Slot.Root ref={ref} className={classes} onClick={onClick} {...rest}>{children}</Slot.Root>;
+  if (asChild) return <Slot.Root ref={ref} {...recipeAttr(recipe)} className={classes} onClick={onClick} {...rest}>{children}</Slot.Root>;
   if (href) {
     const off = disabled || loading;
     return (
-      <a ref={ref as unknown as React.Ref<HTMLAnchorElement>} href={off ? undefined : href} aria-disabled={off || undefined} aria-busy={loading || undefined}
+      <a ref={ref as unknown as React.Ref<HTMLAnchorElement>} {...recipeAttr(recipe)} href={off ? undefined : href} aria-disabled={off || undefined} aria-busy={loading || undefined}
         className={classes} onClick={click(off) as unknown as React.MouseEventHandler<HTMLAnchorElement>} {...(rest as React.AnchorHTMLAttributes<HTMLAnchorElement>)}>{content}</a>
     );
   }
   return (
-    <button ref={ref} type={type ?? "button"} disabled={disabled} aria-disabled={(loading && !disabled) || undefined} aria-busy={loading || undefined}
+    <button ref={ref} {...recipeAttr(recipe)} type={type ?? "button"} disabled={disabled} aria-disabled={(loading && !disabled) || undefined} aria-busy={loading || undefined}
       className={classes} onClick={click(loading)} {...rest}>
       {content}
     </button>

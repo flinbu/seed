@@ -58,7 +58,7 @@ export const TableOfContents = React.forwardRef<HTMLElement, TableOfContentsProp
           return (
             <li key={it.id} style={{ paddingInlineStart: `calc(${(it.level ?? 2) - minLevel} * var(--space-sm))` }}>
               <a href={`#${it.id}`} aria-current={on ? "location" : undefined} onClick={(e) => go(e, it)}
-                className={cn("relative block rounded-r-control px-sm py-xxs no-underline body-body-3-regular transition-colors duration-(--duration-fast) outline-none hover:text-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-primary",
+                className={cn("relative block rounded-r-control px-sm py-xxs no-underline body-body-3-regular transition-colors duration-(--duration-fast) outline-none hover:text-primary focus-visible:outline-(length:--focus-width) focus-visible:-outline-offset-2 focus-visible:outline-accent-primary",
                   on ? "text-primary label-label-2-medium before:absolute before:inset-y-xxs before:-left-px before:w-(--size-xxs) before:rounded-full before:bg-accent-solid" : "text-secondary")}>{it.label}</a>
             </li>
           );

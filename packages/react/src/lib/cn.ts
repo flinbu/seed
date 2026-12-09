@@ -9,8 +9,8 @@ const twMerge = extendTailwindMerge<"seed-type">({
   extend: {
     theme: {
       spacing: SPACE,
-      radius: ["control", "petal", "petal-tip", "none", "full", "5xl"],
-      shadow: [(v: string) => /^(elevation|button-focus)-/.test(v)],
+      radius: ["control", "container", "overlay", "petal", "petal-tip", "none", "full", "5xl"],
+      shadow: [(v: string) => /^(elevation|button-focus|field-focus|lip|inset-sunken)/.test(v)],
       font: ["primary", "titles", "display", "reading", "mono"],
     },
     classGroups: { "seed-type": [(v: string) => TYPE.test(v)] },

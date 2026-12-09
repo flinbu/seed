@@ -74,8 +74,8 @@ export const OtpInput = React.forwardRef<HTMLDivElement, OtpInputProps>(function
             onPaste={(e) => { e.preventDefault(); write(i, e.clipboardData.getData("text")); }}
             onKeyDown={(e) => onKeyDown(i, e)}
             className={cn("size-(--size-5xl) rounded-control border border-primary bg-primary text-center text-primary shadow-elevation-raised outline-none font-mono heading-h6-semibold caret-transparent",
-              "transition-[border-color,box-shadow] duration-(--duration-fast) hover:border-primary-solid focus:border-accent-primary focus:shadow-button-focus-primary",
-              bad && "border-error-primary hover:border-error-primary focus:border-error-primary focus:shadow-button-focus-destructive",
+              "transition-[border-color,box-shadow] duration-(--duration-fast) hover:border-primary-solid focus:border-accent-primary focus:shadow-field-focus",
+              bad && "border-error-primary hover:border-error-primary focus:border-error-primary focus:shadow-field-focus-error",
               "disabled:cursor-not-allowed disabled:border-disabled-alt disabled:bg-disabled-alt disabled:text-disabled disabled:shadow-none")} />
         </React.Fragment>
       ))}

@@ -47,7 +47,7 @@ export const Carousel = React.forwardRef<HTMLElement, CarouselProps>(function Ca
           const fwd = rtl() ? "ArrowLeft" : "ArrowRight", back = rtl() ? "ArrowRight" : "ArrowLeft";
           if (e.key === fwd) { e.preventDefault(); go(idx + 1); } else if (e.key === back) { e.preventDefault(); go(idx - 1); }
         }}
-        className="flex snap-x snap-mandatory gap-sm overflow-x-auto overscroll-x-contain rounded-lg outline-0 [scrollbar-width:none] motion-safe:scroll-smooth focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary [&::-webkit-scrollbar]:hidden">
+        className="flex snap-x snap-mandatory gap-sm overflow-x-auto overscroll-x-contain rounded-lg outline-0 [scrollbar-width:none] motion-safe:scroll-smooth focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-(--focus-offset) focus-visible:outline-accent-primary [&::-webkit-scrollbar]:hidden">
         {items.map((it, i) => (
           <div key={i} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${n}`}
             className="min-w-0 flex-[0_0_calc((100%-var(--space-sm)*(var(--seed-per)-1))/var(--seed-per))] snap-start">{it}</div>
@@ -59,7 +59,7 @@ export const Carousel = React.forwardRef<HTMLElement, CarouselProps>(function Ca
           <div role="group" aria-label="Choose slide" className="inline-flex gap-xxs">
             {Array.from({ length: last + 1 }, (_, i) => (
               <button key={i} type="button" aria-label={`Go to slide ${i + 1}`} aria-current={i === idx ? "true" : undefined} onClick={() => go(i)}
-                className={cn("relative h-(--size-sm) cursor-pointer rounded-full border-0 p-0 transition-[width,background-color] duration-(--duration-base) after:absolute after:-inset-(--size-sm) after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent-primary motion-reduce:transition-none",
+                className={cn("relative h-(--size-sm) cursor-pointer rounded-full border-0 p-0 transition-[width,background-color] duration-(--duration-base) after:absolute after:-inset-(--size-sm) after:content-[''] focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-3 focus-visible:outline-accent-primary motion-reduce:transition-none",
                   i === idx ? "w-(--size-xl) bg-(--text-primary)" : "w-(--size-sm) bg-(--border-primary)")} />
             ))}
           </div>

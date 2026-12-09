@@ -68,7 +68,7 @@ export function FileTree({ items, selected, defaultSelected = null, onSelect, ex
             onClick={() => { if (folder) toggle(v.path); else { if (selected === undefined) setSel(v.path); onSelect?.(v.path); } }}
             style={{ paddingInlineStart: `calc(var(--space-xs) + ${v.depth} * var(--space-base))` }}
             className={cn("flex h-control-sm cursor-pointer items-center gap-xs rounded-control pr-xs outline-none select-none body-body-3-regular",
-              "text-primary hover:bg-secondary-hover focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-primary", isSel && "bg-selected hover:bg-selected-hover label-label-2-medium")}>
+              "text-primary hover:bg-secondary-hover focus-visible:outline-(length:--focus-width) focus-visible:-outline-offset-2 focus-visible:outline-accent-primary", isSel && "bg-selected hover:bg-selected-hover label-label-2-medium")}>
             <span className="inline-flex w-(--size-lg) shrink-0 justify-center text-icon-tertiary">
               {folder ? <ChevronRightGlyph size={14} className={cn("transition-transform duration-(--duration-fast) rtl:-scale-x-100", isOpen && "rotate-90")} /> : null}
             </span>

@@ -43,7 +43,7 @@ export const CommentThread = React.forwardRef<HTMLElement, CommentThreadProps>(f
         <Button variant="ghost" size="sm" leftIcon={isResolved ? <RotateGlyph /> : <CheckGlyph />} onClick={() => { const n = !isResolved; if (resolved === undefined) setInner(n); onResolvedChange?.(n); setExpanded(false); }}>{isResolved ? "Reopen" : "Resolve"}</Button>
       </div>
       {isResolved && !expanded ? (
-        <button type="button" onClick={() => setExpanded(true)} className="self-start cursor-pointer border-0 bg-transparent p-0 text-left font-primary text-secondary underline decoration-(--border-primary) underline-offset-3 body-body-3-regular focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary">{count}. Show</button>
+        <button type="button" onClick={() => setExpanded(true)} className="self-start cursor-pointer border-0 bg-transparent p-0 text-left font-primary text-secondary underline decoration-(--border-primary) underline-offset-3 body-body-3-regular focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-(--focus-offset) focus-visible:outline-accent-primary">{count}. Show</button>
       ) : (
         <ol className="m-0 flex list-none flex-col gap-base p-0">
           {comments.map((c, i) => {

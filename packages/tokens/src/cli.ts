@@ -18,6 +18,13 @@ Theme options
   --density <preset>       compact, default or comfortable
   --font-<role> <stack>    primary, titles, display, reading or mono, e.g. --font-primary "Inter, sans-serif"
   --on-accent <mode>       auto (default), white or dark
+  --surface <surface>      flat, outlined (default), soft, tactile or offset; also picks recipes
+  --borders <weight>       hairline (default), regular or thick
+  --focus <style>          ring (default), outline, offset or color
+  --motion <motion>        none, subtle (default) or springy
+  --lip <px>               Tactile lip height: 2, 4 (default) or 6
+  --shape-<family> <shape> controls, containers or overlays: sharp, soft, round (controls also pill)
+  --recipe-<component> <r> button, input, tabs, badge or card, e.g. --recipe-tabs segmented
   --out <file>             Where to write the CSS (default: ./seed-theme.css, "-" prints it)
   --json                   Print the theme (scale, checks, adjustments) as JSON
   --no-strict              Write the file even if a contrast check fails
@@ -63,7 +70,18 @@ export function main(argv = process.argv.slice(2)): number {
       name: typeof flags.name === "string" ? flags.name : undefined,
       neutral: flags.neutral as ThemeOptions["neutral"], radius: flags.radius as ThemeOptions["radius"], density: flags.density as ThemeOptions["density"],
       onAccent: flags["on-accent"] as ThemeOptions["onAccent"], fonts,
+      surface: flags.surface as ThemeOptions["surface"], borders: flags.borders as ThemeOptions["borders"],
+      focus: flags.focus as ThemeOptions["focus"], motion: flags.motion as ThemeOptions["motion"],
+      lip: typeof flags.lip === "string" ? (Number(flags.lip) as ThemeOptions["lip"]) : undefined,
     };
+    const shape: Record<string, string> = {}, recipes: Record<string, string> = {};
+    for (const k of Object.keys(flags)) {
+      if (typeof flags[k] !== "string") continue;
+      if (k.startsWith("shape-")) shape[k.slice(6)] = flags[k] as string;
+      if (k.startsWith("recipe-")) recipes[k.slice(7)] = flags[k] as string;
+    }
+    if (Object.keys(shape).length) opts.shape = shape as ThemeOptions["shape"];
+    if (Object.keys(recipes).length) opts.recipes = recipes as ThemeOptions["recipes"];
     let theme;
     try { theme = createTheme(opts); } catch (e) { console.error(c(31, (e as Error).message)); return 2; }
     if (flags.json) { console.log(JSON.stringify({ ...theme, css: undefined }, null, 2)); return theme.passed ? 0 : 1; }
@@ -78,6 +96,7 @@ export function main(argv = process.argv.slice(2)): number {
     if (!theme.passed && strict) { console.error("\n" + c(31, "Some checks fail, so no file was written. Pick a different brand color or pass --no-strict.")); return 1; }
     if (out === "-") console.log("\n" + theme.css);
     else { fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true }); fs.writeFileSync(out, theme.css); console.log(`\nWrote ${out}. Import it after @flinbu/seed-tokens.`); }
+    if (theme.recipeAttribute) console.log(`Recipes: put data-seed-recipes="${theme.recipeAttribute}" on the theme root.`);
     return theme.passed ? 0 : 1;
   }
   console.error(`Unknown command "${cmd}".\n\n${HELP}`);

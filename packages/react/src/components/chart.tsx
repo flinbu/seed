@@ -178,7 +178,7 @@ export const Chart = React.forwardRef<HTMLElement, ChartProps>(function Chart(
         </Table>
       ) : (
         <div ref={box} tabIndex={0} role="group" aria-label={`${summary}. Use the arrow keys to read values, or show it as a table.`}
-          className="relative w-full touch-pan-y rounded-md outline-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-primary" style={{ height: H }}
+          className="relative w-full touch-pan-y rounded-md outline-0 focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-4 focus-visible:outline-accent-primary" style={{ height: H }}
           onPointerMove={pick} onPointerLeave={() => setAct(null)} onBlur={() => setAct(null)}
           onKeyDown={(e) => {
             const rtl = directionOf(e.currentTarget, ctxDir) === "rtl";

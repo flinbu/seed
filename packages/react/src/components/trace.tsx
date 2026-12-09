@@ -28,7 +28,7 @@ export interface TraceProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "
 }
 
 const STATUS_TEXT = { running: "In progress", error: "Failed", pending: "Not started" } as const;
-const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent-primary";
+const focusRing = "focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-0 focus-visible:outline-accent-primary";
 
 function Step({ step, last }: { step: TraceStep; last: boolean }) {
   const [open, setOpen] = React.useState(!!step.defaultOpen);

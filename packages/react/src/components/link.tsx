@@ -16,7 +16,7 @@ export interface LinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement>
 
 /** Text that goes somewhere. Use Button for actions. Say where it goes, never "click here". */
 export const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(function Link({ variant = "default", external, icon, asChild, className, children, ...rest }, ref) {
-  const cls = cn("rounded-sm underline-offset-3 transition-colors duration-(--duration-fast) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary",
+  const cls = cn("rounded-sm underline-offset-3 transition-colors duration-(--duration-fast) focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-(--focus-offset) focus-visible:outline-accent-primary",
     variant === "default" && "text-link underline decoration-[color-mix(in_srgb,currentColor_40%,transparent)] hover:text-link-hover hover:decoration-current",
     variant === "subtle" && "text-secondary no-underline hover:text-primary hover:underline",
     variant === "standalone" && "inline-flex items-center gap-xxxs text-link no-underline label-label-2-medium hover:underline", className);

@@ -26,7 +26,7 @@ export const Checkbox = React.forwardRef<HTMLButtonElement, CheckboxProps>(funct
       onCheckedChange={(v) => onCheckedChange?.(v === true)} aria-invalid={bad || undefined}
       aria-describedby={[description ? `${cid}-desc` : null, f?.describedBy].filter(Boolean).join(" ") || undefined}
       className={cn("peer group mt-xxxs inline-flex size-(--size-lg) shrink-0 cursor-pointer items-center justify-center rounded-sm border border-icon-tertiary bg-primary text-icon-white",
-        "hover:border-icon-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary",
+        "hover:border-icon-secondary focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-(--focus-offset) focus-visible:outline-accent-primary",
         "data-[state=checked]:border-(--bg-accent-solid) data-[state=checked]:bg-accent-solid data-[state=indeterminate]:border-(--bg-accent-solid) data-[state=indeterminate]:bg-accent-solid",
         bad && "border-error-primary",
         "disabled:cursor-not-allowed disabled:border-disabled disabled:bg-disabled-alt disabled:text-icon-disabled", label || description ? "" : className)} {...rest}>

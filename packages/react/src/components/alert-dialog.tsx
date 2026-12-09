@@ -16,7 +16,7 @@ export const AlertDialogContent = React.forwardRef<HTMLDivElement, AlertDialogCo
     <A.Portal>
       <A.Overlay className="fixed inset-0 z-40 bg-overlay-alpha-secondary data-[state=open]:animate-seed-fade-in data-[state=closed]:animate-seed-fade-out motion-reduce:animate-none" />
       <A.Content ref={ref} className={cn("fixed top-1/2 left-1/2 z-40 flex max-h-[calc(100dvh-var(--space-2xl))] w-[calc(100%-var(--space-xl))] -translate-x-1/2 -translate-y-1/2 flex-col gap-base overflow-y-auto",
-        "rounded-2xl border border-secondary bg-elevated p-lg text-primary shadow-elevation-xl font-primary outline-none data-[state=open]:animate-seed-grow data-[state=closed]:animate-seed-shrink motion-reduce:animate-none",
+        "rounded-overlay border border-secondary bg-elevated p-lg text-primary shadow-elevation-xl font-primary outline-none data-[state=open]:animate-seed-grow data-[state=closed]:animate-seed-shrink motion-reduce:animate-none",
         size === "md" ? "max-w-lg" : "max-w-sm", className)} {...rest} />
     </A.Portal>
   );

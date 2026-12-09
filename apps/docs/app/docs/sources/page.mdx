@@ -1,0 +1,41 @@
+export const metadata = { title: "Single-file sources" };
+
+# Single-file sources
+
+Every starter component also ships as one file you can copy into your own code: Button, Input, Textarea, Select, Checkbox, Radio, Switch, Badge, Avatar, Card, Tabs and Dialog. Each file holds what it needs from Seed (its class merging, field wiring, spinner and icon helpers) and imports only `react`, `react-dom`, `radix-ui`, `class-variance-authority`, `clsx`, `tailwind-merge` and `lucide-react`. Its styles are Seed's token utilities, so it needs Tailwind CSS v4 with `@flinbu/seed-tokens/tailwind.css`, and any theme you make keeps working.
+
+Use them when you want to own a component's code. To keep getting Seed's updates, import from `@flinbu/seed` instead.
+
+## With recipes
+
+A file has one look: pick the recipes when you get it, and they're written in. The `recipe` prop and the `data-seed-recipes` attribute aren't needed anymore.
+
+```ts
+import { getSource, getSpec, getSources, SOURCE_NAMES } from "@flinbu/seed/sources";
+
+const code = getSource("Button", { recipes: { button: "tactile" } });   // Button.tsx as a string
+const spec = getSpec("Button", { recipes: { button: "tactile" } });     // what it is, its props and tokens
+const all = getSources({ recipes: { input: "filled", tabs: "pill" } }); // all 12, with the same recipes
+```
+
+Anything you leave out is Seed's own recipe. Dialog carries Button's recipe for its buttons; Input's recipe also styles Textarea and Select.
+
+The package also has every file with Seed's own recipes at `@flinbu/seed/sources/Button.tsx` and the others, and all the specs in `@flinbu/seed/sources/specs.json`.
+
+## Specs
+
+Each spec is read from the component's TypeScript and these docs, so it can't drift from the code:
+
+| Field | What it holds |
+|---|---|
+| `name`, `file`, `exports` | The component, its file name and what the file exports |
+| `summary` | What it's for |
+| `props` | Each prop with its type, whether it's required, its default and what it does |
+| `variants` | Each named value of a prop like `variant`, `size` or `appearance`, with the props that draw it |
+| `states` | The states its styles cover: hover, focus, disabled, invalid, checked, open, selected, loading |
+| `anatomy` | Each part it exports, with the tokens that part uses, then the slots its props fill |
+| `tokens` | Every Seed token utility the file uses |
+| `accessibility` | What it does for keyboard and screen reader users, and what you still need to do |
+| `recipes` | The recipes it was made with |
+
+Seed's tests compile every file and every recipe on its own with strict TypeScript, check that each imports only the packages above and uses only token utilities, and draw each one against the package's own component.

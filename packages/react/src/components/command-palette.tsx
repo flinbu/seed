@@ -71,7 +71,7 @@ export function CommandPalette({ groups, open, defaultOpen = false, onOpenChange
       <D.Portal>
         <D.Overlay className="fixed inset-0 z-40 bg-overlay-alpha-secondary data-[state=open]:animate-seed-fade-in motion-reduce:animate-none" />
         <D.Content aria-label={label} aria-describedby={undefined}
-          className="fixed top-[12dvh] left-1/2 z-40 flex max-h-[76dvh] w-[calc(100%-var(--space-xl))] max-w-lg -translate-x-1/2 flex-col overflow-hidden rounded-2xl border border-secondary bg-elevated text-primary shadow-elevation-xl font-primary outline-none data-[state=open]:animate-seed-grow motion-reduce:animate-none">
+          className="fixed top-[12dvh] left-1/2 z-40 flex max-h-[76dvh] w-[calc(100%-var(--space-xl))] max-w-lg -translate-x-1/2 flex-col overflow-hidden rounded-overlay border border-secondary bg-elevated text-primary shadow-elevation-xl font-primary outline-none data-[state=open]:animate-seed-grow motion-reduce:animate-none">
           <D.Title className="sr-only">{label}</D.Title>
           <div className="flex h-control-lg shrink-0 items-center gap-xs border-b border-secondary px-base">
             <SearchGlyph className="shrink-0 text-icon-tertiary" />

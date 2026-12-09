@@ -16,7 +16,7 @@ export interface NavigationMenuProps extends Omit<React.ComponentPropsWithoutRef
 
 const trigger = cn("group inline-flex h-control-sm cursor-pointer items-center gap-xxs rounded-control border-0 bg-transparent px-sm font-primary text-secondary no-underline label-label-2-medium outline-none",
   "transition-colors duration-(--duration-fast) hover:bg-tertiary hover:text-primary data-[state=open]:bg-tertiary data-[state=open]:text-primary data-[active]:text-primary",
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary");
+  "focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-(--focus-offset) focus-visible:outline-accent-primary");
 
 /** Site navigation: links and panels of links, like a marketing header. In the app, use the Sidebar. */
 export const NavigationMenu = React.forwardRef<HTMLElement, NavigationMenuProps>(function NavigationMenu({ items, linkAs: L = "a", className, "aria-label": label = "Main", ...rest }, ref) {
@@ -33,7 +33,7 @@ export const NavigationMenu = React.forwardRef<HTMLElement, NavigationMenuProps>
                     {it.links.map((l, k) => (
                       <li key={k}>
                         <N.Link asChild>
-                          <L href={l.href} className="flex gap-sm rounded-md p-sm text-primary no-underline outline-none hover:bg-secondary-hover focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-primary">
+                          <L href={l.href} className="flex gap-sm rounded-md p-sm text-primary no-underline outline-none hover:bg-secondary-hover focus-visible:outline-(length:--focus-width) focus-visible:-outline-offset-2 focus-visible:outline-accent-primary">
                             {l.icon ? <span className="inline-flex size-control-sm shrink-0 items-center justify-center rounded-md border border-secondary bg-secondary text-icon-secondary">{renderIcon(l.icon, "sm")}</span> : null}
                             <span className="flex min-w-0 flex-col gap-px"><span className="label-label-2-medium">{l.label}</span>{l.description ? <span className="text-secondary body-body-4-regular">{l.description}</span> : null}</span>
                           </L>
