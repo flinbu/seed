@@ -65,6 +65,72 @@ Then load the file after Seed and set the brand:
 | `--on-accent` | `auto`, `white`, `dark` | Text on accent buttons |
 | `--json` | | Prints the scale, every check and every adjustment |
 
+## Character
+
+A brand color is half of a look. Character is the rest: how deep surfaces are, how heavy borders are, how focus shows, how things move and how round each family of shapes is. Each is a token, so a theme changes it everywhere at once. Seed's own values are the defaults, so nothing changes until you pick something else.
+
+| Option | Values | What it changes |
+|---|---|---|
+| `--surface` | `flat`, `outlined` (Seed's), `soft`, `tactile`, `offset` | Depth: elevation shadows, sunken fields, and the recipes below |
+| `--borders` | `hairline` (Seed's, 1px), `regular` (1.5px), `thick` (2.5px) | `--border-weight`, which every `border` reads |
+| `--focus` | `ring` (Seed's), `outline`, `offset`, `color` | `--focus-width`, `--focus-offset` and `--focus-ring-width` |
+| `--motion` | `none`, `subtle` (Seed's), `springy` | The duration tokens and the out easing |
+| `--lip` | `2`, `4` (Seed's), `6` | How far a tactile button stands up and sinks when pressed |
+| `--shape-controls`, `--shape-containers`, `--shape-overlays` | `sharp`, `soft`, `round` (controls also `pill`) | `--radius-control` (buttons, fields, badges), `--radius-container` (cards), `--radius-overlay` (dialogs) |
+| `--recipe-<component>` | See recipes | One component's recipe, over the surface's |
+
+```ts
+const theme = createTheme({
+  brand: "#0d9488",
+  surface: "tactile",
+  borders: "regular",
+  focus: "outline",
+  motion: "springy",
+  shape: { controls: "pill", containers: "round" },
+});
+
+theme.recipes;          // { button: "tactile", input: "filled", tabs: "pill", badge: "rounded", card: "bordered" }
+theme.recipeAttribute;  // "button:tactile input:filled tabs:pill card:bordered"
+```
+
+Character tokens have Light and Dark values where they need them: the tactile lip colors (`button-primary-lip` and the others, `lip-highlight`) and the sunken field shade (`sunken-shade`). The lip of a primary button follows your brand, two steps darker than the button.
+
+`motion: "none"` sets every duration to 0. Seed's components also honor the reader's reduced motion setting on their own: a tactile button dims when pressed instead of moving.
+
+## Recipes
+
+Some components come in a few looks. A recipe picks one for the whole app, with nothing to change in your code:
+
+| Component | Recipes (Seed's first) |
+|---|---|
+| Button | `solid`, `tactile` (stands on a lip in a darker step of its color and sinks when pressed; ghost and link stay flat) |
+| Input, Textarea, Select | `outlined`, `filled` (a tinted, sunken field), `underlined` (only a bottom border) |
+| Tabs | `line`, `pill` (a filled track), `segmented` (joined buttons) |
+| Badge | `rounded` (follows the controls' corners), `pill`, `square` |
+| Card | `outlined`, `bordered` (no shadow), `raised` (a shadow and no border) |
+
+Put the recipes on the theme root, next to the brand. `createTheme` writes the value in the stylesheet's header and returns it as `recipeAttribute`:
+
+```tsx
+<ThemeProvider brand="acme" recipes="button:tactile input:filled">{children}</ThemeProvider>
+```
+
+```html
+<html data-brand="acme" data-seed-recipes="button:tactile input:filled">
+```
+
+One instance can pick its own, over the root's, with `recipe`:
+
+```tsx
+<Button recipe="solid">Cancel</Button>
+<Card recipe="raised">…</Card>
+<TabsList variant="segmented">…</TabsList>
+```
+
+How it works: each recipe is a Tailwind variant Seed defines (`button-tactile:`, `input-filled:`…) that matches an element inside `[data-seed-recipes~="button:tactile"]` with no `data-recipe` of its own, or an element whose `data-recipe` names it. A component carries its recipe classes behind those variants, so without the attribute they do nothing and Seed looks exactly as before. Variants use `:where()`, which adds no specificity, so your `className` still wins. Recipes nest by instance, not by root: an element inside a second `data-seed-recipes` still follows the outer one too, so give an instance its `recipe` instead.
+
+Not offered: a glass surface (it needs a backdrop that Seed can't promise behind every component).
+
 ## In code
 
 The same engine runs anywhere JavaScript does, including the browser (that's how the builder above works):

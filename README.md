@@ -5,7 +5,24 @@ A calm, neutral-first design system for React and Tailwind CSS: true-gray surfac
 | Package | What it is |
 |---|---|
 | [`@flinbu/seed-tokens`](packages/tokens) | Tokens as CSS variables, a Tailwind v4 theme, DTCG JSON, `createTheme()` and the `seed` CLI |
-| `@flinbu/seed` | React components (coming next) |
+| [`@flinbu/seed`](packages/react) | React components on Radix, and `@flinbu/seed/sources`: the 12 starters as single files with recipes baked in |
+
+## Character and recipes
+
+A theme is more than a brand color. `createTheme()` and `npx seed theme` also take Character: `surface` (flat, outlined, soft, tactile, offset), `borders`, `focus`, `motion`, `lip` and a `shape` per family (controls, containers, overlays). All of it is tokens with Light and Dark values, and Seed's own values are the defaults, so nothing changes until you pick something else.
+
+Some components come in a few looks, called recipes: Button (solid, tactile), Input, Textarea and Select (outlined, filled, underlined), Tabs (line, pill, segmented), Badge (rounded, pill, square) and Card (outlined, bordered, raised). Pick them for the whole app on the theme root, `<html data-seed-recipes="button:tactile input:filled">` (or `<ThemeProvider recipes="…">`), or for one instance with its `recipe` prop. Each recipe is a Tailwind variant scoped to that attribute, so without it Seed renders exactly as before. Details: [Theming](https://seed-lyart.vercel.app/docs/theming).
+
+## Single-file sources
+
+```ts
+import { getSource, getSpec } from "@flinbu/seed/sources";
+
+getSource("Button", { recipes: { button: "tactile" } }); // one self-contained Button.tsx
+getSpec("Button");                                        // its props, variants, states, anatomy, tokens and accessibility
+```
+
+Each file imports only react, react-dom, radix-ui, class-variance-authority, clsx, tailwind-merge and lucide-react, and styles with Seed's token utilities. Details: [Single-file sources](https://seed-lyart.vercel.app/docs/sources).
 
 ## Figma
 
