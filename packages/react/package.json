@@ -28,6 +28,12 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./sources": {
+      "types": "./dist/sources/index.d.ts",
+      "import": "./dist/sources/index.js"
+    },
+    "./sources/*.tsx": "./dist/sources/*.tsx",
+    "./sources/specs.json": "./dist/sources/specs.json",
     "./styles.css": "./dist/styles.css",
     "./compiled.css": "./dist/compiled.css",
     "./package.json": "./package.json"
@@ -37,9 +43,9 @@
     "README.md"
   ],
   "scripts": {
-    "build": "rm -rf dist && tsc -p tsconfig.build.json && node scripts/postbuild.mjs",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "build": "rm -rf dist && node scripts/sources.mjs && tsc -p tsconfig.build.json && node scripts/postbuild.mjs",
+    "typecheck": "node scripts/sources.mjs && tsc --noEmit",
+    "test": "node scripts/sources.mjs && vitest run"
   },
   "dependencies": {
     "@flinbu/seed-tokens": "workspace:*",

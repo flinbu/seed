@@ -25,3 +25,12 @@ fs.rmSync(src);
 const tok = path.dirname(require.resolve("@flinbu/seed-tokens/package.json"));
 fs.cpSync(path.join(tok, "dist/fonts"), path.join(dist, "fonts"), { recursive: true });
 console.log("seed: dist ready");
+// Single-file sources (FEN-375): each starter with Seed's own recipes baked in, and every spec in one JSON.
+const sources = await import(path.join(dist, "sources/index.js"));
+const specs = {};
+for (const s of sources.getSources()) {
+  fs.writeFileSync(path.join(dist, "sources", s.file), s.code);
+  specs[s.name] = s.spec;
+}
+fs.writeFileSync(path.join(dist, "sources/specs.json"), JSON.stringify({ version: sources.SOURCE_VERSION, components: specs }, null, 2) + "\n");
+console.log(`seed: ${Object.keys(specs).length} sources in dist/sources`);
