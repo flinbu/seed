@@ -65,8 +65,8 @@ export function TimePicker({ value, defaultValue = null, onValueChange, step = 1
   return (
     <P.Root open={open} onOpenChange={(o) => (o ? openList() : setOpen(false))}>
       <P.Anchor asChild>
-        <div className={cn("flex items-center gap-xs", fieldFrame, SIZE[size], "focus-within:border-accent-primary focus-within:shadow-button-focus-primary",
-          isBad && "border-error-primary hover:border-error-primary focus-within:border-error-primary focus-within:shadow-button-focus-destructive",
+        <div className={cn("flex items-center gap-xs", fieldFrame, SIZE[size], "focus-within:border-accent-primary focus-within:shadow-field-focus",
+          isBad && "border-error-primary hover:border-error-primary focus-within:border-error-primary focus-within:shadow-field-focus-error",
           off && "border-disabled-alt bg-disabled-alt text-disabled shadow-none", className)}>
           <ClockGlyph className="shrink-0 text-icon-tertiary" />
           <input ref={inputRef} id={cid} disabled={off} autoComplete="off" role="combobox" aria-autocomplete="list" aria-expanded={open}

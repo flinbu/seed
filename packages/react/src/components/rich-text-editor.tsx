@@ -213,7 +213,7 @@ export function RichTextEditor({
 
   return (
     <div className={cn("flex min-w-0 flex-col rounded-lg border bg-primary shadow-elevation-raised transition-[border-color,box-shadow] duration-(--duration-fast)",
-      isInvalid ? "border-error-primary focus-within:shadow-button-focus-destructive" : "border-primary hover:border-primary-solid focus-within:border-accent-primary focus-within:shadow-button-focus-primary",
+      isInvalid ? "border-error-primary focus-within:shadow-field-focus-error" : "border-primary hover:border-primary-solid focus-within:border-accent-primary focus-within:shadow-field-focus",
       disabled && "border-disabled-alt bg-disabled-alt shadow-none hover:border-disabled-alt", className)}>
       {readOnly ? null : (
         <div role="toolbar" aria-label="Formatting" aria-controls={edId} className="flex flex-wrap items-center gap-xxxs rounded-t-lg border-b border-secondary bg-secondary p-xxs">

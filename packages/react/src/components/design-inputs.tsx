@@ -122,7 +122,7 @@ export function ColorPicker({ value, defaultValue = "#2563eb", onValueChange, sw
       <P.Trigger asChild>
         <button type="button" id={id ?? f?.id} disabled={off} aria-label={label} aria-describedby={f?.describedBy} aria-invalid={bad || undefined}
           className={cn("flex w-full cursor-pointer items-center gap-xs text-left text-primary", fieldFrame, SIZE[size],
-            "focus-visible:border-accent-primary focus-visible:shadow-button-focus-primary focus-visible:outline-none data-[state=open]:border-accent-primary",
+            "focus-visible:border-accent-primary focus-visible:shadow-field-focus focus-visible:outline-none data-[state=open]:border-accent-primary",
             bad && "border-error-primary", off && "cursor-not-allowed border-disabled-alt bg-disabled-alt text-disabled", className)}>
           <span className="size-(--size-lg) shrink-0 rounded-sm shadow-[inset_0_0_0_1px_var(--border-secondary)]" style={{ background: shown }} />
           <span className="min-w-0 flex-1 truncate mono-value-regular">{shown}</span>

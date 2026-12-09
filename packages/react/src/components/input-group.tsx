@@ -27,8 +27,8 @@ export const InputGroup = React.forwardRef<HTMLInputElement | HTMLTextAreaElemen
   const { size = "md", invalid, start, end, className, disabled, id, ...rest } = props as any;
   const bad = invalid ?? f?.invalid, off = disabled ?? f?.disabled;
   const shared = { id: id ?? f?.id, disabled: off, "aria-invalid": bad || undefined, "aria-describedby": f?.describedBy, required: (rest as any).required ?? f?.required };
-  const frame = cn(fieldFrame, "focus-within:border-accent-primary focus-within:shadow-button-focus-primary",
-    bad && "border-error-primary hover:border-error-primary focus-within:border-error-primary focus-within:shadow-button-focus-destructive",
+  const frame = cn(fieldFrame, "focus-within:border-accent-primary focus-within:shadow-field-focus",
+    bad && "border-error-primary hover:border-error-primary focus-within:border-error-primary focus-within:shadow-field-focus-error",
     off && "border-disabled-alt bg-disabled-alt text-disabled shadow-none hover:border-disabled-alt", className);
   if (props.multiline) {
     const { top, bottom, multiline, rows = 3, ...ta } = rest as any;

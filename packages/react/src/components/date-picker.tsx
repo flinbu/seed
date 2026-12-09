@@ -18,7 +18,7 @@ const Trigger = React.forwardRef<HTMLButtonElement, TriggerBits & { text: React.
   return (
     <button ref={ref} type="button" id={id ?? f?.id} disabled={off} aria-invalid={bad || undefined} aria-describedby={f?.describedBy}
       className={cn("flex w-full cursor-pointer items-center gap-xs text-left font-primary outline-none", fieldFrame, SIZE[size],
-        "focus-visible:border-accent-primary focus-visible:shadow-button-focus-primary data-[state=open]:border-accent-primary data-[state=open]:shadow-button-focus-primary",
+        "focus-visible:border-accent-primary focus-visible:shadow-field-focus data-[state=open]:border-accent-primary data-[state=open]:shadow-field-focus",
         bad && "border-error-primary hover:border-error-primary",
         "disabled:cursor-not-allowed disabled:border-disabled-alt disabled:bg-disabled-alt disabled:text-disabled disabled:shadow-none", className)} {...rest}>
       <CalendarGlyph className="shrink-0 text-icon-tertiary" />
