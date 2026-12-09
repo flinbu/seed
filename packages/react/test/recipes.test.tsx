@@ -19,18 +19,20 @@ const tokensOf = (lists: string[]) => lists.flatMap((s) => s.split(/\s+/)).filte
    with each var() resolved to that value, so a class that now reads a new token (--border-weight, --focus-width,
    --radius-container, --field-focus…) compares by what it draws, not by its name. A token missing here stays as written. */
 const tokensDist = path.join(path.dirname(require.resolve("@flinbu/seed-tokens/package.json")), "dist");
-const DEFAULTS = (() => {
+const defaultsFor = (mode: "light" | "dark") => {
   const map = new Map<string, string>();
   const read = (css: string, head: RegExp) => {
     for (const m of css.matchAll(new RegExp(head.source + "\\s*\\{([^}]*)\\}", "g"))) for (const d of m[1].matchAll(/--([\w-]+):\s*([^;]+);/g)) map.set(d[1], d[2].trim());
   };
   const tokens = fs.readFileSync(path.join(tokensDist, "tokens.css"), "utf8");
   read(tokens, /(?:^|\n):root/);
-  read(tokens, /:root,\n\[data-theme="light"\]/);
+  read(tokens, mode === "light" ? /:root,\n\[data-theme="light"\]/ : /\n\[data-theme="dark"\]/);
   read(tokens, /:root,\n\[data-brand\],\n\[data-theme\]/);
   read(fs.readFileSync(path.join(tokensDist, "tailwind.css"), "utf8"), /:root,\n\[data-brand\],\n\[data-theme\]/);
   return map;
-})();
+};
+const DEFAULTS_BY_MODE = { light: defaultsFor("light"), dark: defaultsFor("dark") };
+let DEFAULTS = DEFAULTS_BY_MODE.light;
 function resolveVars(v: string, depth = 0): string {
   if (depth > 12) return v;
   let out = "", i = 0;
@@ -59,7 +61,8 @@ function effect(classes: string[], rules: Rule[]): string[] {
 }
 
 describe("recipes leave Seed's own look alone", () => {
-  it("every starter renders the same CSS as before recipes, with no recipe chosen", async () => {
+  for (const mode of ["light", "dark"] as const) it(`every starter renders the same CSS as before recipes, with no recipe chosen (${mode} values)`, async () => {
+    DEFAULTS = DEFAULTS_BY_MODE[mode];
     const before = JSON.parse(fs.readFileSync(path.join(fixtures, "starter-classes.json"), "utf8")) as Record<string, string[]>;
     const beforeRules = rulesOf(fs.readFileSync(path.join(fixtures, "starter-classes.css"), "utf8"));
     const now = Object.fromEntries(Object.entries(STARTER_MATRIX).map(([k, el]) => [k, classLists(el)]));
@@ -70,6 +73,7 @@ describe("recipes leave Seed's own look alone", () => {
       before[k].forEach((cls, i) => expect(effect(tokensOf([cls]), beforeRules).length, `${k}, element ${i + 1} has styles`).toBeGreaterThan(0));
       before[k].forEach((cls, i) => expect(effect(tokensOf([now[k][i]]), nowRules), `${k}, element ${i + 1}`).toEqual(effect(tokensOf([cls]), beforeRules)));
     }
+    DEFAULTS = DEFAULTS_BY_MODE.light;
   });
   it("every recipe class sits behind its recipe's variant", async () => {
     const all = [...new Set(Object.values(STARTER_MATRIX).flatMap((el) => tokensOf(classLists(el))))];
