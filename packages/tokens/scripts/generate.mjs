@@ -42,11 +42,27 @@ const semNames = new Set(semantic.map((s) => s.name));
 const shadows = src.shadow.tokens.map((t) => {
   // Focus rings follow the theme: button-focus-x uses the button-x-focus color token when there is one.
   const m = /^button-focus-(.+)$/.exec(t.name);
-  if (m && semNames.has(`button-${m[1]}-focus`)) return { name: t.name, value: t.value.replace(/#[0-9a-f]{3,8}|rgba?\([^)]*\)/i, `var(--button-${m[1]}-focus)`) };
+  // Their spread follows the Character's focus style (--focus-ring-width, 2px by default, 0 for styles without a ring).
+  if (m) {
+    const spread = t.value.replace(/^(0px 0px 0px )\d+px/, "$1var(--focus-ring-width)");
+    if (semNames.has(`button-${m[1]}-focus`)) return { name: t.name, value: spread.replace(/#[0-9a-f]{3,8}|rgba?\([^)]*\)/i, `var(--button-${m[1]}-focus)`) };
+    return { name: t.name, value: spread };
+  }
   return { name: t.name, value: t.value };
 });
 const scale = (k) => src[k].tokens.map((t) => ({ name: t.name, value: String(t.value) }));
 const space = scale("spacing"), size = scale("size"), radius = scale("radius"), fontWeight = scale("fontWeight"), duration = scale("duration"), easing = scale("easing");
+// Character: border weight, focus style and tactile depth. Defaults reproduce Seed's look; createTheme() changes them.
+const character = scale("character");
+/* Recipes: a few looks per component, picked by a theme root (data-seed-recipes="button:tactile tabs:pill") or per
+   instance (recipe="tactile", which sets data-recipe). The first one is Seed's default and needs no variant. */
+const RECIPES = {
+  button: ["solid", "tactile"],
+  input: ["outlined", "filled", "underlined"],
+  tabs: ["line", "pill", "segmented"],
+  badge: ["rounded", "pill", "square"],
+  card: ["outlined", "bordered", "raised"],
+};
 // New in the package: control heights, so density can be themed without touching spacing.
 const control = [{ name: "control-sm", value: "32px" }, { name: "control-md", value: "40px" }, { name: "control-lg", value: "48px" }];
 const families = src.type.families; // { primary, titles, mono, display, reading }
@@ -54,7 +70,7 @@ const fontFiles = src.type.fonts;
 const typeStyles = src.type.groups.flatMap((g) => g.styles.map((s) => ({ name: s.name, group: g.name, family: g.family, fontSize: s.fontSize, lineHeight: String(s.lineHeight), fontWeight: String(s.fontWeight), letterSpacing: s.letterSpacing, usage: s.usage || "" })));
 const blue = Object.fromEntries(STEPS.map((s) => [s, primitives.find((p) => p.name === "blue-" + s).value]));
 
-const data = { version: src.version, primitives, semantic, shadows, space, size, radius, fontWeight, duration, easing, control, families, fontFiles, typeStyles, brandDefault: blue };
+const data = { version: src.version, primitives, semantic, shadows, space, size, radius, fontWeight, duration, easing, control, character, families, fontFiles, typeStyles, brandDefault: blue, recipes: RECIPES };
 
 /* ---------- TS ---------- */
 function writeTs() {
@@ -70,6 +86,8 @@ export const control = ${JSON.stringify(Object.fromEntries(control.map((p) => [p
 export const fontWeight = ${JSON.stringify(Object.fromEntries(fontWeight.map((p) => [p.name, p.value])), null, 2)} as const;
 export const duration = ${JSON.stringify(Object.fromEntries(duration.map((p) => [p.name, p.value])), null, 2)} as const;
 export const easing = ${JSON.stringify(Object.fromEntries(easing.map((p) => [p.name, p.value])), null, 2)} as const;
+export const character = ${JSON.stringify(Object.fromEntries(character.map((p) => [p.name, p.value])), null, 2)} as const;
+export const recipes = ${JSON.stringify(RECIPES, null, 2)} as const;
 export const fonts = ${JSON.stringify(families, null, 2)} as const;
 export const typeStyles = ${JSON.stringify(typeStyles, null, 2)} as const;
 export const brandDefault = ${JSON.stringify(blue, null, 2)} as const;
@@ -90,6 +108,8 @@ function tokensCss() {
     ...STEPS.map((s) => decl("brand-" + s, `var(--blue-${s})`)),
     "  /* Scales */",
     ...[...space, ...size, ...radius, ...control, ...fontWeight, ...duration, ...easing].map((p) => decl(p.name, p.value)),
+    "  /* Character: border weight, focus style and tactile depth. createTheme() sets them from the Character's decisions. */",
+    ...character.map((p) => decl(p.name, p.value)),
     ...Object.entries(families).map(([k, v]) => decl("font-" + k, v)),
     "  /* Shadows */",
     ...shadows.map((p) => decl(p.name, p.value)),
@@ -158,6 +178,8 @@ function tailwindCss() {
   L.push("  --font-*: initial;");
   Object.keys(families).forEach((k) => add("font-" + k, `var(--seed-font-${k})`));
   add("font-sans", `var(--seed-font-primary)`); add("font-serif", `var(--seed-font-reading)`);
+  // Every border utility (border, border-b, divide-y…) reads the Character's border weight; 1px by default.
+  add("default-border-width", "var(--border-weight)");
   L.push("  --ease-*: initial;");
   easing.forEach((p) => add("ease-" + p.name.replace(/^easing-/, ""), `var(--${p.name})`));
   // Tailwind theme keys can't point at a CSS variable with the same name (it would point at itself), so radius and font go through --seed-* aliases.
@@ -182,6 +204,11 @@ function tailwindCss() {
     }
   }
 }
+
+/* Recipes: a few looks per component. A theme root picks them for everything inside it:
+     <html data-seed-recipes="button:tactile input:filled tabs:pill">
+   and a component's recipe prop (data-recipe) picks one for that instance, the root's choice aside. */
+${recipeVariants()}
 
 /* Re-resolved wherever a theme can change them, so rounded-* and font-* follow [data-brand] scopes. */
 :root,
@@ -210,8 +237,12 @@ ${typeStyles.map((t) => `@utility ${t.name} {\n  ${typeRule(t).replace(/; /g, ";
 }
 `;
 }
+function recipeVariants() {
+  return Object.entries(RECIPES).flatMap(([c, list]) => list.slice(1).map((r) =>
+    `@custom-variant ${c}-${r} (&:where([data-seed-recipes~="${c}:${r}"] :not([data-recipe]), [data-recipe="${r}"]));`)).join("\n");
+}
 function dtcg() {
-  const out = { $description: "Seed tokens in the W3C Design Tokens format. Semantic colors carry Light as $value and Dark in $extensions.mode.", color: {}, semantic: {}, space: {}, size: {}, radius: {}, shadow: {}, font: {}, fontWeight: {}, duration: {} };
+  const out = { $description: "Seed tokens in the W3C Design Tokens format. Semantic colors carry Light as $value and Dark in $extensions.mode.", color: {}, semantic: {}, space: {}, size: {}, radius: {}, shadow: {}, font: {}, fontWeight: {}, duration: {}, character: {} };
   for (const p of primitives) out.color[p.name] = { $type: "color", $value: p.value };
   for (const s of STEPS) out.color["brand-" + s] = { $type: "color", $value: blue[s], $description: "Themeable accent scale" };
   const ref = (r, v) => (r ? `{color.${r}}` : v);
@@ -223,6 +254,7 @@ function dtcg() {
   for (const [k, v] of Object.entries(families)) out.font[k] = { $type: "fontFamily", $value: v };
   for (const p of fontWeight) out.fontWeight[p.name] = { $type: "fontWeight", $value: Number(p.value) };
   for (const p of duration) out.duration[p.name] = { $type: "duration", $value: p.value };
+  for (const p of character) out.character[p.name] = { $type: "dimension", $value: p.value };
   return JSON.stringify(out, null, 2) + "\n";
 }
 function writeCss() {
