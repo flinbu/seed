@@ -32,8 +32,8 @@ export const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerPr
   return (
     <S.Trigger ref={ref} {...recipeAttr(recipe)} id={id ?? f?.id} disabled={off} aria-invalid={bad || undefined} aria-describedby={f?.describedBy}
       className={cn("group flex w-full cursor-pointer items-center gap-xs text-left font-primary outline-none", fieldFrame, SIZE[size],
-        "focus-visible:border-accent-primary focus-visible:shadow-button-focus-primary data-[state=open]:border-accent-primary data-[state=open]:shadow-button-focus-primary",
-        bad && "border-error-primary hover:border-error-primary focus-visible:border-error-primary focus-visible:shadow-button-focus-destructive",
+        "focus-visible:border-accent-primary focus-visible:shadow-field-focus data-[state=open]:border-accent-primary data-[state=open]:shadow-field-focus",
+        bad && "border-error-primary hover:border-error-primary focus-visible:border-error-primary focus-visible:shadow-field-focus-error",
         "disabled:cursor-not-allowed disabled:border-disabled-alt disabled:bg-disabled-alt disabled:text-disabled disabled:shadow-none",
         "data-[placeholder]:text-placeholder", className)} {...rest}>
       {leftIcon ? <span className="inline-flex leading-none text-icon-tertiary">{renderIcon(leftIcon, "sm")}</span> : null}

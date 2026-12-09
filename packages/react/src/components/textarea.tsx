@@ -18,8 +18,8 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(fun
   return (
     <textarea ref={ref} {...recipeAttr(recipe)} id={id ?? f?.id} rows={rows} disabled={off} required={required ?? f?.required} aria-invalid={bad || undefined} aria-describedby={f?.describedBy}
       className={cn("block w-full min-h-control-lg px-sm py-xs font-primary body-body-3-regular outline-none placeholder:text-placeholder", fieldFrame,
-        resize ? "resize-y" : "resize-none", "focus:border-accent-primary focus:shadow-button-focus-primary",
-        bad && "border-error-primary hover:border-error-primary focus:border-error-primary focus:shadow-button-focus-destructive",
+        resize ? "resize-y" : "resize-none", "focus:border-accent-primary focus:shadow-field-focus",
+        bad && "border-error-primary hover:border-error-primary focus:border-error-primary focus:shadow-field-focus-error",
         "disabled:bg-disabled-alt disabled:border-disabled-alt disabled:text-disabled disabled:shadow-none disabled:cursor-not-allowed", className)} {...rest} />
   );
 });

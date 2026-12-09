@@ -91,8 +91,8 @@ export const Combobox = React.forwardRef<HTMLInputElement, ComboboxProps>(functi
   return (
     <P.Root open={open} onOpenChange={(o) => (o ? openList() : close())}>
       <P.Anchor asChild>
-        <div className={cn("flex items-center gap-xs", fieldFrame, SIZE[size], "focus-within:border-accent-primary focus-within:shadow-button-focus-primary",
-          bad && "border-error-primary hover:border-error-primary focus-within:border-error-primary focus-within:shadow-button-focus-destructive",
+        <div className={cn("flex items-center gap-xs", fieldFrame, SIZE[size], "focus-within:border-accent-primary focus-within:shadow-field-focus",
+          bad && "border-error-primary hover:border-error-primary focus-within:border-error-primary focus-within:shadow-field-focus-error",
           off && "border-disabled-alt bg-disabled-alt text-disabled shadow-none hover:border-disabled-alt", className)}>
           <span className={cn("inline-flex leading-none", off ? "text-icon-disabled" : "text-icon-tertiary")}>{renderIcon(selected && !open && selected.icon ? selected.icon : leftIcon, "sm") ?? <SearchGlyph />}</span>
           <input ref={(n) => { (inputRef as React.MutableRefObject<HTMLInputElement | null>).current = n; if (typeof ref === "function") ref(n); else if (ref) ref.current = n; }}

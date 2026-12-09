@@ -1,23 +1,54 @@
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import path from "node:path";
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { RECIPES as TOKEN_RECIPES } from "@flinbu/seed-tokens";
 import { Badge, Button, Card, Input, Select, SelectTrigger, Tabs, TabsList, TabsTrigger, Textarea } from "../src/index.js";
 import { STARTER_MATRIX } from "./starter-matrix.js";
 import { utilitiesCss } from "./css-of.js";
 import { rulesOf, type Rule } from "./css-rules.js";
 
+const require = createRequire(import.meta.url);
 const fixtures = path.join(__dirname, "fixtures");
 const classLists = (el: React.ReactElement) => [...renderToStaticMarkup(el).matchAll(/class="([^"]*)"/g)].map((m) => m[1].replace(/&amp;/g, "&"));
 const tokensOf = (lists: string[]) => lists.flatMap((s) => s.split(/\s+/)).filter(Boolean);
 
-/* New variables whose defaults are the values the old classes wrote, and renamed radii that point at the same size. */
-const SAME = [
-  [/var\(--border-weight\)/g, "1px"], [/var\(--focus-width\)/g, "2px"], [/var\(--focus-offset\)/g, "2px"],
-  [/--seed-radius-container/g, "--seed-radius-xl"], [/--seed-radius-overlay/g, "--seed-radius-2xl"],
-] as const;
-const norm = (s: string) => SAME.reduce((a, [re, to]) => a.replace(re, to), s);
+/* Seed's default value of every token (tokens.css :root and Light, plus tailwind.css's --seed-* aliases). Rules are compared
+   with each var() resolved to that value, so a class that now reads a new token (--border-weight, --focus-width,
+   --radius-container, --field-focus…) compares by what it draws, not by its name. A token missing here stays as written. */
+const tokensDist = path.join(path.dirname(require.resolve("@flinbu/seed-tokens/package.json")), "dist");
+const DEFAULTS = (() => {
+  const map = new Map<string, string>();
+  const read = (css: string, head: RegExp) => {
+    for (const m of css.matchAll(new RegExp(head.source + "\\s*\\{([^}]*)\\}", "g"))) for (const d of m[1].matchAll(/--([\w-]+):\s*([^;]+);/g)) map.set(d[1], d[2].trim());
+  };
+  const tokens = fs.readFileSync(path.join(tokensDist, "tokens.css"), "utf8");
+  read(tokens, /(?:^|\n):root/);
+  read(tokens, /:root,\n\[data-theme="light"\]/);
+  read(tokens, /:root,\n\[data-brand\],\n\[data-theme\]/);
+  read(fs.readFileSync(path.join(tokensDist, "tailwind.css"), "utf8"), /:root,\n\[data-brand\],\n\[data-theme\]/);
+  return map;
+})();
+function resolveVars(v: string, depth = 0): string {
+  if (depth > 12) return v;
+  let out = "", i = 0;
+  for (;;) {
+    const at = v.indexOf("var(", i);
+    if (at < 0) return out + v.slice(i);
+    let j = at + 4, open = 1;
+    while (j < v.length && open) { if (v[j] === "(") open++; else if (v[j] === ")") open--; j++; }
+    const inner = v.slice(at + 4, j - 1);
+    const comma = inner.indexOf(",");
+    const name = (comma < 0 ? inner : inner.slice(0, comma)).trim().replace(/^--/, "");
+    const fallback = comma < 0 ? null : inner.slice(comma + 1).trim();
+    const known = DEFAULTS.get(name);
+    out += v.slice(i, at) + (known != null ? resolveVars(known, depth + 1) : fallback != null && !name.startsWith("tw-") ? resolveVars(fallback, depth + 1) : `var(${inner})`);
+    i = j;
+  }
+}
+const norm = (s: string) => resolveVars(s).replace(/\s+/g, " ");
 const RECIPE = /data-seed-recipes|data-recipe/;
 
 /** What an element's classes do with no recipe chosen: each declaration with the state it applies in. */
@@ -42,7 +73,7 @@ describe("recipes leave Seed's own look alone", () => {
   });
   it("every recipe class sits behind its recipe's variant", async () => {
     const all = [...new Set(Object.values(STARTER_MATRIX).flatMap((el) => tokensOf(classLists(el))))];
-    const recipeClasses = all.filter((c) => /^(button|input|tabs|badge|card)-[a-z]+:/.test(c));
+    const recipeClasses = all.filter((c) => new RegExp(`^(${Object.keys(TOKEN_RECIPES).join("|")})-[a-z]+:`).test(c));
     expect(recipeClasses.length).toBeGreaterThan(40);
     const rules = rulesOf(await utilitiesCss(recipeClasses));
     const unscoped = rules.filter((r) => recipeClasses.includes(r.cls) && !RECIPE.test(r.context));
@@ -81,6 +112,19 @@ describe("picking a recipe", () => {
     expect(has(/prefers-reduced-motion: reduce/, /translate/)).toBe(false);
     expect(has(/^:where/, /margin-bottom: var\(--lip-height\)/)).toBe(true);
     expect(has(/:focus-visible/, /--tw-shadow: var\(--lip-primary\), var\(--button-focus-primary\)/)).toBe(true);
+  });
+  it("tactile: a pressed button keeps its hit area, and a disabled or loading one doesn't sink", async () => {
+    const tokens = tokensOf(classLists(<Button loading>Send</Button>));
+    expect(renderToStaticMarkup(<Button loading>Send</Button>)).toContain('aria-disabled="true"');
+    const rules = rulesOf(await utilitiesCss(tokens)).filter((r) => RECIPE.test(r.context));
+    const sink = rules.filter((r) => r.decls.some((d) => /--tw-translate-y: var\(--lip-height\)/.test(d)));
+    expect(sink.length).toBeGreaterThan(0);
+    for (const r of sink) expect(r.context).toMatch(/:active.*:not\(\*:disabled\)|:active/), expect(r.context).toMatch(/aria-disabled/);
+    const before = rules.filter((r) => /::before/.test(r.context) && /:active/.test(r.context) && /aria-disabled/.test(r.context));
+    const decls = before.flatMap((r) => r.decls).join("; ");
+    expect(decls).toMatch(/position: absolute/);
+    expect(decls).toMatch(/bottom: 100%/);
+    expect(decls).toMatch(/height: var\(--lip-height\)/);
   });
   it("ghost and link buttons stay flat in tactile", () => {
     for (const v of ["ghost", "link"] as const) expect(tokensOf(classLists(<Button variant={v}>x</Button>)).some((c) => c.startsWith("button-tactile:shadow"))).toBe(false);

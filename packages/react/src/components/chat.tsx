@@ -188,7 +188,7 @@ export const MessageScroller = React.forwardRef<HTMLDivElement, MessageScrollerP
       <div ref={vRef} tabIndex={0} role="log" aria-label={label} aria-live="polite" aria-relevant="additions"
         onScroll={check} onWheel={release} onTouchMove={release}
         onKeyDown={(e) => { if (e.key === "ArrowUp" || e.key === "PageUp" || e.key === "Home") follow.current = false; }}
-        className="min-h-0 flex-1 overflow-y-auto overscroll-contain outline-0 [scrollbar-color:var(--border-primary)_transparent] [scrollbar-width:thin] focus-visible:outline-(length:--focus-width) focus-visible:-outline-offset-2 focus-visible:outline-accent-primary">
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain outline-0 [scrollbar-color:var(--border-primary)_transparent] [scrollbar-width:thin] focus-visible:outline-(length:--focus-width) focus-visible:-outline-offset-(--focus-width) focus-visible:outline-accent-primary">
         <div ref={cRef} className="flex flex-col gap-lg p-base">
           {React.Children.map(children, (child, i) => child == null || child === false ? null : (
             <div key={React.isValidElement(child) && child.key != null ? child.key : i} data-scroll-anchor={isAnchor(child) ? "" : undefined} className="motion-safe:animate-seed-rise">

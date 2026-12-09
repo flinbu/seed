@@ -8,12 +8,17 @@ import { recipeAttr } from "../lib/recipe.js";
 
 /* Recipes (Character): solid is Seed's own. tactile raises the button on a lip in a darker step of its own color,
    with a light top edge; pressing sinks it by the lip's height. With reduced motion a press dims instead of moving.
-   Ghost and link buttons stay flat. The lip and its colors are tokens (lip-height, button-*-lip, shadow-lip-*). */
+   Ghost and link buttons stay flat. The lip and its colors are tokens (lip-height, button-*-lip, shadow-lip-*).
+   Layout: a tactile button takes the lip's height below it (margin-bottom: var(--lip-height)), so the lip never
+   covers what comes next. While pressed, a ::before fills the lip's height above the sunk button, so a press that
+   started on its top edge stays on it. A disabled or loading (aria-disabled) button doesn't sink. A secondary button
+   keeps its border-primary edge; its lip (button-secondary-lip) is lighter than the page in Dark. */
 export type ButtonRecipe = "solid" | "tactile";
-const TACTILE_PRESS = "button-tactile:mb-(--lip-height) button-tactile:disabled:shadow-none button-tactile:motion-safe:active:not-disabled:translate-y-(--lip-height) button-tactile:motion-safe:active:not-disabled:shadow-none button-tactile:motion-reduce:active:not-disabled:brightness-90";
+// Written out in full: Tailwind finds classes by reading the source, so they can't be put together at run time.
+const TACTILE_PRESS = "button-tactile:mb-(--lip-height) button-tactile:disabled:shadow-none button-tactile:motion-safe:active:not-disabled:not-aria-disabled:translate-y-(--lip-height) button-tactile:motion-safe:active:not-disabled:not-aria-disabled:shadow-none button-tactile:motion-safe:active:not-disabled:not-aria-disabled:before:absolute button-tactile:motion-safe:active:not-disabled:not-aria-disabled:before:inset-x-0 button-tactile:motion-safe:active:not-disabled:not-aria-disabled:before:bottom-full button-tactile:motion-safe:active:not-disabled:not-aria-disabled:before:h-(--lip-height) button-tactile:motion-reduce:active:not-disabled:not-aria-disabled:brightness-90";
 const TACTILE: Record<"primary" | "secondary" | "tertiary" | "ghost" | "destructive" | "success" | "link", string> = {
   primary: `${TACTILE_PRESS} button-tactile:shadow-lip-primary button-tactile:focus-visible:shadow-[var(--lip-primary),var(--button-focus-primary)]`,
-  secondary: `${TACTILE_PRESS} button-tactile:shadow-lip-secondary button-tactile:border-(--button-secondary-lip) button-tactile:focus-visible:shadow-[var(--lip-secondary),var(--button-focus-secondary)] button-tactile:disabled:shadow-none button-tactile:disabled:border-disabled-alt`,
+  secondary: `${TACTILE_PRESS} button-tactile:shadow-lip-secondary button-tactile:focus-visible:shadow-[var(--lip-secondary),var(--button-focus-secondary)] button-tactile:disabled:shadow-none`,
   tertiary: `${TACTILE_PRESS} button-tactile:shadow-lip-secondary button-tactile:focus-visible:shadow-[var(--lip-secondary),var(--button-focus-tertiary)]`,
   ghost: "",
   destructive: `${TACTILE_PRESS} button-tactile:shadow-lip-destructive button-tactile:focus-visible:shadow-[var(--lip-destructive),var(--button-focus-destructive)]`,

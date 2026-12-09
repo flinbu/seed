@@ -25,7 +25,8 @@ export interface ThemeProviderProps {
   brand?: string | null;
   /** Where the choice is remembered. Default 'seed-theme'; null turns storage off. */
   storageKey?: string | null;
-  /** Recipes for the whole page, like createTheme's recipeAttribute ("button:tactile tabs:pill"). Sets data-seed-recipes on <html>. */
+  /** Recipes for the whole page, like createTheme's recipeAttribute ("button:tactile tabs:pill"). Sets data-seed-recipes on <html>
+      while mounted, and puts back what was there before. Leave it out to keep an attribute the server or ThemeScript set; null removes it. */
   recipes?: string | null;
 }
 
@@ -36,7 +37,7 @@ function read(key: string | null): ThemeMode | null {
 }
 
 /** Light, Dark or system for the whole page, plus the brand theme. Pair it with <ThemeScript /> in <head> to avoid a flash. */
-export function ThemeProvider({ children, defaultTheme = "system", theme: controlled, onThemeChange, brand: brandProp = null, storageKey = "seed-theme", recipes = null }: ThemeProviderProps) {
+export function ThemeProvider({ children, defaultTheme = "system", theme: controlled, onThemeChange, brand: brandProp = null, storageKey = "seed-theme", recipes }: ThemeProviderProps) {
   const [inner, setInner] = React.useState<ThemeMode>(defaultTheme);
   const [brand, setBrand] = React.useState<string | null>(brandProp);
   const [systemDark, setSystemDark] = React.useState(false);
@@ -56,8 +57,13 @@ export function ThemeProvider({ children, defaultTheme = "system", theme: contro
     if (brand) el.setAttribute("data-brand", brand); else el.removeAttribute("data-brand");
   }, [theme, brand]);
   React.useEffect(() => {
+    if (recipes === undefined) return; // not ours: keep whatever the server or ThemeScript set
     const el = document.documentElement;
+    const before = el.getAttribute("data-seed-recipes");
     if (recipes) el.setAttribute("data-seed-recipes", recipes); else el.removeAttribute("data-seed-recipes");
+    return () => {
+      if (before == null) el.removeAttribute("data-seed-recipes"); else el.setAttribute("data-seed-recipes", before);
+    };
   }, [recipes]);
   const setTheme = React.useCallback((t: ThemeMode) => {
     if (controlled === undefined) setInner(t);
