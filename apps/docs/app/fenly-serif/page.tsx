@@ -2,7 +2,7 @@ import * as React from "react";
 import type { Metadata } from "next";
 import { tokens } from "@flinbu/seed-tokens";
 import { Badge, Button } from "@flinbu/seed";
-import { Download, FileText } from "lucide-react";
+import { Download, FileText } from "./icons";
 import { Code } from "@/components/code";
 import { GlyphExplorer, TypeTester, WeightAxis } from "./showroom";
 

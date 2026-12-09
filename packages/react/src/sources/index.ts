@@ -2,9 +2,9 @@
    Each file inlines what it needs from Seed (cn and its tailwind-merge config, useField, Spinner, renderIcon…) and
    imports only react, react-dom, radix-ui, class-variance-authority, clsx, tailwind-merge and lucide-react.
    Styles are Seed's token utilities, so the file needs Tailwind CSS v4 with @flinbu/seed-tokens/tailwind.css. */
-import { RAW_SOURCES, RAW_SPECS, SOURCES_VERSION } from "./generated.js";
+import { RAW_SOURCES, RAW_SPECS, SOURCES_VERSION, type RawSourceName } from "./generated.js";
 
-export type SourceName = keyof typeof RAW_SOURCES;
+export type SourceName = RawSourceName;
 /** The components with recipes, and their recipes. The first is Seed's own. */
 export const RECIPES = {
   button: ["solid", "tactile"],
