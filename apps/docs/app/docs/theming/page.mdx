@@ -73,7 +73,7 @@ A brand color is half of a look. Character is the rest: how deep surfaces are, h
 |---|---|---|
 | `--surface` | `flat`, `outlined` (Seed's), `soft`, `tactile`, `offset` | Depth: elevation shadows, sunken fields, and the recipes below |
 | `--borders` | `hairline` (Seed's, 1px), `regular` (1.5px), `thick` (2.5px) | `--border-weight`, which every `border` reads |
-| `--focus` | `ring` (Seed's), `outline`, `offset`, `color` | `--focus-width`, `--focus-offset` and `--focus-ring-width` |
+| `--focus` | `ring` (Seed's), `outline`, `offset`, `color` | `--focus-width`, `--focus-offset` and `--focus-ring-width`; without Seed's ring, fields get a solid accent ring as wide as the outline |
 | `--motion` | `none`, `subtle` (Seed's), `springy` | The duration tokens and the out easing |
 | `--lip` | `2`, `4` (Seed's), `6` | How far a tactile button stands up and sinks when pressed |
 | `--shape-controls`, `--shape-containers`, `--shape-overlays` | `sharp`, `soft`, `round` (controls also `pill`) | `--radius-control` (buttons, fields, badges), `--radius-container` (cards), `--radius-overlay` (dialogs) |
@@ -103,8 +103,8 @@ Some components come in a few looks. A recipe picks one for the whole app, with 
 
 | Component | Recipes (Seed's first) |
 |---|---|
-| Button | `solid`, `tactile` (stands on a lip in a darker step of its color and sinks when pressed; ghost and link stay flat) |
-| Input, Textarea, Select | `outlined`, `filled` (a tinted, sunken field), `underlined` (only a bottom border) |
+| Button | `solid`, `tactile` (stands on a lip in a darker step of its color and sinks when pressed; ghost and link stay flat; it takes the lip's height below it, so leave room for it in tight rows; a disabled or loading button doesn't sink) |
+| Input, Textarea, Select | `outlined`, `filled` (a tinted, sunken field with a bottom edge), `underlined` (only a bottom border); both edges are `border-field`, 3:1 on the page and the field |
 | Tabs | `line`, `pill` (a filled track), `segmented` (joined buttons) |
 | Badge | `rounded` (follows the controls' corners), `pill`, `square` |
 | Card | `outlined`, `bordered` (no shadow), `raised` (a shadow and no border) |
