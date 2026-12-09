@@ -2,21 +2,17 @@
    Each file inlines what it needs from Seed (cn and its tailwind-merge config, useField, Spinner, renderIcon…) and
    imports only react, react-dom, radix-ui, class-variance-authority, clsx, tailwind-merge and lucide-react.
    Styles are Seed's token utilities, so the file needs Tailwind CSS v4 with @flinbu/seed-tokens/tailwind.css. */
+import { RECIPES as TOKEN_RECIPES, SEED_RECIPES } from "@flinbu/seed-tokens";
 import { RAW_SOURCES, RAW_SPECS, SOURCES_VERSION, type RawSourceName } from "./generated.js";
 
 export type SourceName = RawSourceName;
-/** The components with recipes, and their recipes. The first is Seed's own. */
-export const RECIPES = {
-  button: ["solid", "tactile"],
-  input: ["outlined", "filled", "underlined"],
-  tabs: ["line", "pill", "segmented"],
-  badge: ["rounded", "pill", "square"],
-  card: ["outlined", "bordered", "raised"],
-} as const;
+/** The components with recipes, and their recipes (the first is Seed's own), from @flinbu/seed-tokens: one list for the
+    tokens' variants, createTheme and these sources. */
+export const RECIPES = TOKEN_RECIPES;
 export type RecipeComponent = keyof typeof RECIPES;
 export type Recipes = { [K in RecipeComponent]: (typeof RECIPES)[K][number] };
 /** Seed's own recipes. */
-export const DEFAULT_RECIPES: Recipes = { button: "solid", input: "outlined", tabs: "line", badge: "rounded", card: "outlined" };
+export const DEFAULT_RECIPES = SEED_RECIPES as Recipes;
 
 export interface SourcePropSpec { name: string; type: string; required: boolean; default?: string; description: string }
 export interface SourceSpec {
@@ -77,7 +73,10 @@ export function bakeRecipes(code: string, recipes: Partial<Recipes> = {}): strin
     .replace(/ \{\.\.\.recipeAttr\([^)]*\)\}/g, "")
     .replace(/\n *\/\*\*[^*]*(?:\*(?!\/)[^*]*)*\*\/\n *recipe\?: [^;]+;/g, "")
     .replace(/([{,] *)recipe, (?=[\w.]+[,}= ])/g, "$1")
-    .replace(/\n\/\* ---- lib\/recipe\.ts ---- \*\/[\s\S]*?(?=\n+\/\* ---- )/, "");
+    .replace(/\n\/\* ---- lib\/recipe\.ts ---- \*\/[\s\S]*?(?=\n+\/\* ---- )/, "")
+    // What the recipes were: their notes and their type names.
+    .replace(/\n\/\*\*? Recipes \(Character\)[\s\S]*?\*\/(?=\n)/g, "")
+    .replace(/\nexport type \w+Recipe = [^;]+;(?=\n)/g, "");
   return out;
 }
 

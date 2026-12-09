@@ -162,13 +162,15 @@ function inline(entryFile) {
 /* ---------- specs ---------- */
 async function registry() {
   const file = path.resolve(root, "../../apps/docs/lib/registry.ts");
-  if (!fs.existsSync(file)) return [];
+  // The specs' summaries and accessibility notes come from the docs: without them every spec would be half empty.
+  if (!fs.existsSync(file)) throw new Error(`seed sources: the docs registry isn't at ${file}, and the specs need it.`);
   const js = ts.transpileModule(fs.readFileSync(file, "utf8"), { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
   const tmp = path.join(root, "node_modules", ".cache", "seed-registry.mjs");
   fs.mkdirSync(path.dirname(tmp), { recursive: true });
   fs.writeFileSync(tmp, js);
   const mod = await import(pathToFileURL(tmp).href + `?t=${Date.now()}`);
-  return mod.COMPONENTS ?? [];
+  if (!Array.isArray(mod.COMPONENTS) || !mod.COMPONENTS.length) throw new Error("seed sources: the docs registry has no COMPONENTS.");
+  return mod.COMPONENTS;
 }
 const REGISTRY_SLUG = { Radio: "radio" };
 const MAIN_EXPORT = { Radio: "RadioGroup" };
@@ -269,7 +271,8 @@ const STATE_PREFIX = [
   [/data-\[state=checked\]|data-\[state=indeterminate\]|state=checked/, "checked"], [/data-\[state=open\]/, "open"], [/data-\[state=active\]/, "selected"],
   [/data-\[placeholder\]/, "empty"],
 ];
-const RECIPE_CLASS = /^(button|input|tabs|badge|card)-[a-z]+:/;
+const { RECIPES } = await import("@flinbu/seed-tokens");
+const RECIPE_CLASS = new RegExp(`^(${Object.keys(RECIPES).join("|")})-[a-z]+:`);
 const STATE_PROPS = { disabled: "disabled", loading: "loading", invalid: "invalid", checked: "checked", indeterminate: "indeterminate" };
 
 /** Class names written in the code's strings. */
@@ -371,6 +374,12 @@ async function specOf(name, file, source, checker, prog, docs) {
 }
 
 /* ---------- write ---------- */
+/** Seed's copyright line, read from the repository's LICENSE. */
+const LICENSE_LINE = (() => {
+  const file = path.resolve(root, "../../LICENSE");
+  const line = fs.existsSync(file) ? /^Copyright .+$/m.exec(fs.readFileSync(file, "utf8"))?.[0] : null;
+  return line ?? "Copyright (c) Felipe Linares";
+})();
 export async function generate() {
   const version = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")).version;
   const prog = program();
@@ -382,6 +391,8 @@ export async function generate() {
     const head = [
       `// ${name}: Seed's ${name} as one file, generated from @flinbu/seed ${version} (${files.join(", ")}).`,
       `// Self-contained: it imports only ${[...new Set(imports.map((l) => /from "([^"]+)"/.exec(l)[1]))].join(", ")}. Styles are Seed's token utilities.`,
+      `// ${LICENSE_LINE}`,
+      `// Licensed under the MIT License: keep this notice in copies. https://github.com/flinbu/seed`,
     ];
     const code = `${SERVER_SAFE.has(file) ? "" : '"use client";\n'}${head.join("\n")}\n${imports.join("\n")}\n\n${body}`;
     sources[name] = code;

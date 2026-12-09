@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
+import { RECIPES as TOKEN_RECIPES } from "@flinbu/seed-tokens";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeAll, describe, expect, it } from "vitest";
 import { DEFAULT_RECIPES, RECIPES, SOURCE_NAMES, bakeRecipes, getSource, getSpec, getSources, type Recipes, type SourceName } from "../src/sources/index.js";
@@ -11,7 +12,9 @@ import { rulesOf } from "./css-rules.js";
 
 const ALLOWED = ["react", "react-dom", "radix-ui", "class-variance-authority", "clsx", "tailwind-merge", "lucide-react"];
 const dir = path.join(__dirname, ".sources");
-const RECIPE_CLASS = /^(button|input|tabs|badge|card)-[a-z]+:/;
+const COMPONENTS = Object.keys(TOKEN_RECIPES).join("|");
+const OTHER_RECIPES = Object.values(TOKEN_RECIPES).flatMap((l) => l.slice(1)).join("|");
+const RECIPE_CLASS = new RegExp(`^(${COMPONENTS})-[a-z]+:`);
 
 /** Every recipe of every component once, Seed's own included: one bake per recipe. */
 const BAKES: { label: string; recipes: Partial<Recipes> }[] = [
@@ -70,7 +73,7 @@ describe("single-file sources", () => {
   it("a bake has one look: no recipe variants, no recipe prop, no data-recipe", () => {
     for (const b of BAKES) for (const name of SOURCE_NAMES) {
       const code = getSource(name, { recipes: b.recipes });
-      expect(code, `${b.label} ${name}`).not.toMatch(/\b(button|input|tabs|badge|card)-(tactile|filled|underlined|pill|segmented|square|bordered|raised):/);
+      expect(code, `${b.label} ${name}`).not.toMatch(new RegExp(`\\b(${COMPONENTS})-(${OTHER_RECIPES}):`));
       expect(code, `${b.label} ${name}`).not.toMatch(/recipeAttr|data-recipe|recipe\?:/);
     }
   });
@@ -175,5 +178,19 @@ describe("specs", () => {
   });
   it("the spec never offers the recipe prop: a file has one look", () => {
     for (const name of SOURCE_NAMES) expect(getSpec(name).props.map((p) => p.name), name).not.toContain("recipe");
+  });
+});
+
+describe("copied files", () => {
+  it("carry Seed's MIT notice and nothing about recipes they don't use", () => {
+    for (const b of BAKES) for (const name of SOURCE_NAMES) {
+      const code = getSource(name, { recipes: b.recipes });
+      expect(code, name).toMatch(/^\/\/ Copyright \(c\) \d{4} Felipe Linares$/m);
+      expect(code, name).toContain("// Licensed under the MIT License: keep this notice in copies. https://github.com/flinbu/seed");
+      expect(code, `${b.label} ${name}`).not.toMatch(/Recipes \(Character\)|export type \w+Recipe\b/);
+    }
+  });
+  it("RECIPES is the tokens package's list", () => {
+    expect(RECIPES).toBe(TOKEN_RECIPES);
   });
 });
