@@ -17,6 +17,7 @@ const SETS = [
   { name: "Lowercase", chars: "abcdefghijklmnopqrstuvwxyz" },
   { name: "Figures", chars: "0123456789" },
   { name: "Accented and extra letters", chars: "ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞŒàáâãäåæçèéêëìíîïðñòóôõöøùúûüýþÿœßıªº" },
+  { name: "Central European", chars: "ĀāĂăĄąĆćČčĎďĐđĒēĖėĘęĚěĞğĢģĪīĮįİĶķĹĺĻļĽľŁłŃńŅņŇňŐőŔŕŘřŚśŞşŠšŢţŤťŪūŮůŰűŲųŸŹźŻżŽž" },
   { name: "Punctuation and symbols", chars: "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~¡¿«»‹›‘’‚“”„–—…•·′″¢£¤¥€¦§¶©®™°±×÷−¬¹²³¼½¾↑↓" },
 ];
 const SAMPLE: Record<string, string> = {
@@ -28,14 +29,14 @@ const SAMPLE: Record<string, string> = {
   "reading-body-regular": "Emphasis inside reading text.",
   "reading-small-light": "Notes and captions inside long-form text.",
 };
-const STATS: [string, string][] = [["Weights", "200 to 900"], ["Styles", "Roman, Italic"], ["Characters", "230"], ["Format", "Variable WOFF2"], ["License", "SIL OFL 1.1"]];
+const STATS: [string, string][] = [["Weights", "200 to 900"], ["Styles", "Roman, Italic"], ["Characters", "370+"], ["Format", "Variable WOFF2"], ["License", "SIL OFL 1.1"]];
 const DETAILS: [string, string][] = [
-  ["Based on", "Literata, by The Literata Project Authors (TypeTogether for Google); the roman s from Domine, by The Domine Project Authors"],
-  ["Changes", "The roman s from Domine, with its ball terminals; lighter at every weight (Regular is Literata at 330), x-height 500, 10 units more room on each side of every letter, the text optical size for every size"],
+  ["Based on", "Fraunces, by The Fraunces Project Authors (Undercase Type)"],
+  ["Changes", "Fraunces’ small optical size with its sober forms for every size; an s with round terminals instead of pointed serifs; lighter at every weight (Regular is Fraunces at 360); x-height 500; tighter spacing; tabular figures"],
   ["Axis", "wght 200 to 900, default 400"],
-  ["Files", "FenlySerif-Variable.woff2 (90 KB), FenlySerif-Italic-Variable.woff2 (93 KB)"],
-  ["Languages", "English, Spanish, Portuguese, French, German, Italian and most Western European languages"],
-  ["OpenType", "Ligatures (fi, fl, ff), tabular and proportional figures, fractions"],
+  ["Files", "FenlySerif-Variable.woff2 (129 KB), FenlySerif-Italic-Variable.woff2 (149 KB)"],
+  ["Languages", "English, Spanish, Portuguese, French, German, Italian, Polish, Czech, Hungarian, Turkish and most European languages in Latin script"],
+  ["OpenType", "Ligatures (fi, fl, ff), kerning, tabular and proportional figures"],
 ];
 
 const SNIPPET_SEED = `/* With Seed it's already there: display and reading text use it. */
@@ -83,14 +84,14 @@ export default function FenlySerifPage() {
         <div className="mx-auto flex max-w-screen-xl flex-col gap-2xl px-lg pt-5xl pb-4xl">
           <div className="flex flex-wrap items-center gap-xs">
             <span className="mono-label-medium text-tertiary">Seed · Typeface</span>
-            <Badge variant="accent">New in 0.3</Badge>
+            <Badge variant="accent">Redrawn in 0.8</Badge>
           </div>
           <h1 className="m-0 font-display text-[clamp(56px,15vw,208px)] leading-[0.92] font-[350] tracking-[-0.04em] text-primary">
             Fenly <span className="italic">Serif</span>
           </h1>
           <div className="grid grid-cols-1 items-end gap-xl lg:grid-cols-[minmax(0,1fr)_auto]">
             <p className="m-0 max-w-2xl font-display text-[22px] leading-[1.55] font-light text-secondary">
-              Seed’s own serif, for titles and long reading. Steady strokes, open spacing and a calm, even rhythm, from ExtraLight to Black, in roman and italic. Free to use under the SIL Open Font License.
+              Seed’s own serif, for titles and long reading. Round, warm forms, a sturdy stroke and close spacing, from ExtraLight to Black, in roman and italic. Free to use under the SIL Open Font License.
             </p>
             <div className="flex flex-wrap gap-xs">
               <Button size="lg" asChild><a href="/fonts/FenlySerif-Variable.woff2" download><Download aria-hidden />Roman</a></Button>
@@ -169,7 +170,7 @@ export default function FenlySerifPage() {
         </ul>
       </Section>
 
-      <Section id="glyphs" eyebrow="Characters" title="230 characters, two styles." lead="Pick a character to see it large, in any weight and in italic.">
+      <Section id="glyphs" eyebrow="Characters" title="Over 370 characters, two styles." lead="Pick a character to see it large, in any weight and in italic.">
         <GlyphExplorer sets={SETS} />
       </Section>
 
@@ -178,7 +179,7 @@ export default function FenlySerifPage() {
           {[
             ["Ligatures", "liga", "fi fl ff", { fontVariantLigatures: "common-ligatures" }, { fontVariantLigatures: "none" }],
             ["Tabular figures", "tnum", "1,111.10", { fontVariantNumeric: "tabular-nums" }, { fontVariantNumeric: "proportional-nums" }],
-            ["Fractions", "frac", "1/2 3/4", { fontVariantNumeric: "diagonal-fractions" }, {}],
+            ["Kerning", "kern", "AVATAR Ty", { fontKerning: "normal" }, { fontKerning: "none" }],
           ].map(([name, tag, text, on, off]) => (
             <div key={tag as string} className="flex flex-col gap-sm rounded-2xl border border-secondary bg-primary p-lg">
               <span className="flex items-center justify-between"><span className="label-label-2-medium text-primary">{name as string}</span><code className="mono-value-regular text-tertiary">{tag as string}</code></span>
@@ -212,7 +213,7 @@ export default function FenlySerifPage() {
           ))}
           <dt className="mono-label-medium text-tertiary md:pt-xxs">License</dt>
           <dd className="m-0 reading-body-light text-primary">
-            SIL Open Font License 1.1: use it, ship it and change it, also in commercial work; if you change it, give it a new name. The <a className="text-link underline" href="/fonts/FenlySerif-OFL.txt">full license</a> ships with the font, and <code className="mono-value-regular">scripts/fenly-serif</code> in the Seed repo rebuilds it from Literata.
+            SIL Open Font License 1.1: use it, ship it and change it, also in commercial work; if you change it, give it a new name. The <a className="text-link underline" href="/fonts/FenlySerif-OFL.txt">full license</a> ships with the font, and <code className="mono-value-regular">scripts/fenly-serif</code> in the Seed repo rebuilds it from Fraunces.
           </dd>
         </dl>
       </Section>
