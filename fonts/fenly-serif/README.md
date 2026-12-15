@@ -33,4 +33,4 @@ With Seed it's already loaded: `@flinbu/seed-tokens` ships these files and its `
 ```
 
 ## Where it comes from
-Built from [Literata](https://github.com/googlefonts/literata) (The Literata Project Authors), with the roman s from [Domine](https://github.com/googlefonts/domine) (The Domine Project Authors). [`scripts/fenly-serif`](../../scripts/fenly-serif) rebuilds it and lists every change.
+Built from [Fraunces](https://github.com/undercasetype/Fraunces) (The Fraunces Project Authors). [`scripts/fenly-serif`](../../scripts/fenly-serif) rebuilds it and lists every change.
